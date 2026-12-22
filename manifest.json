@@ -1,15 +1,18 @@
 {
-  "name": "Cebimdeki Eskişehir",
-  "short_name": "Cebimde Esk",
-  "description": "OtobEs26 · GPS görevleri · Eskişehir Ağzı · 2026 Eskişehir Yılı",
-  "start_url": "./index.html?v=25",
+  "name": "Cebimdeki Eskişehir+",
+  "short_name": "Eskişehir+",
+  "description": "OtobEs26 durakları · Hava durumu · Eskişehir haberleri · Nerede ne yenir",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#B8ECF5",
   "theme_color": "#C41E3A",
   "lang": "tr",
-  "categories": ["education", "travel"],
+  "categories": [
+    "education",
+    "travel"
+  ],
   "icons": [
     {
       "src": "./icons/icon-192.png",

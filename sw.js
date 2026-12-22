@@ -1,4 +1,4 @@
-const CACHE = "cebimdeki-esk-v25";
+const CACHE = "cebimdeki-eskplus-v1";
 const ASSETS = [
   "./",
   "./index.html",
@@ -20,7 +20,7 @@ self.addEventListener("activate", (e) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((k) => k.startsWith("cebimdeki-esk-") && k !== CACHE)
+          .filter((k) => k.startsWith("cebimdeki-eskplus-") && k !== CACHE)
           .map((k) => caches.delete(k))
       )
     ).then(() => self.clients.claim())
