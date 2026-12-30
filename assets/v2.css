@@ -197,3 +197,31 @@ html[data-theme="dark"] .chips2 button[aria-pressed=true]{background:#E8EEF0;col
 .list-link .rt{margin-left:auto;font-weight:800;color:var(--porsuk-dark);font-size:.9rem;white-space:nowrap}
 .foot2{font-size:.72rem;color:var(--dim);text-align:center;margin:20px 0 6px;line-height:1.6}
 .loc-note{font-size:.78rem;color:var(--muted);margin:-4px 0 10px}
+
+/* v3: etkinlik kartları */
+.evc{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:12px;box-shadow:var(--shadow);color:var(--text);margin-bottom:10px}
+.evc .datebox{margin-top:2px}
+.evc-b{min-width:0}
+.evc-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.evc h3{font-size:1.02rem;margin-top:6px;line-height:1.3;overflow-wrap:anywhere}
+.evc-who{font-size:.82rem;font-weight:700;color:var(--text);margin-top:3px}
+.evc-meta{display:flex;align-items:flex-start;gap:6px;font-size:.8rem;color:var(--muted);margin-top:4px}
+.evc-meta .ic{width:14px;height:14px;flex:none;margin-top:2px}
+.evc-desc{font-size:.8rem;color:var(--muted);margin-top:4px}
+.evc-price{font-size:.74rem;font-weight:800;color:var(--porsuk-dark);background:var(--porsuk-soft);padding:3px 8px;border-radius:999px;white-space:nowrap}
+.evc-acts{display:flex;gap:8px;margin-top:10px}
+.evc-acts a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;font-size:.8rem;padding:9px 8px;border-radius:12px;min-width:0}
+.evc-acts .ic{width:15px;height:15px}
+.evc-src{font-size:.7rem;color:var(--dim);margin-top:6px;font-weight:700}
+.evwhen{display:flex;flex:none;gap:4px;background:var(--surface2);border:1px solid var(--line);padding:3px;border-radius:999px}
+.chips2 .evwhen button{padding:6px 11px;border:0;background:transparent}
+.chips2 .evwhen button[aria-pressed=true]{background:var(--kiremit);color:#fff;border-color:var(--kiremit)}
+.evcount{font-size:.76rem;color:var(--dim);font-weight:700;margin:0 0 8px}
+.evmonth{font-family:var(--serif);font-size:1.15rem;margin:14px 0 8px;color:var(--text)}
+.cat2.ec-konser{background:var(--kiremit-soft);color:var(--kiremit-dark)}
+.cat2.ec-tiyatro{background:var(--porsuk-soft);color:var(--porsuk-dark)}
+.cat2.ec-standup{background:var(--gold-soft);color:var(--gold)}
+.cat2.ec-soylesi{background:var(--surface2);color:var(--text)}
+.cat2.ec-festival{background:var(--kiremit-soft);color:var(--kiremit-dark)}
+.cat2.ec-cocuk{background:var(--gold-soft);color:var(--gold)}
+.cat2.ec-sergi{background:var(--porsuk-soft);color:var(--porsuk-dark)}

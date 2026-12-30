@@ -1,4 +1,4 @@
-const CACHE = "cebimdeki-eskplus-v2";
+const CACHE = "cebimdeki-eskplus-v3";
 const ASSETS = [
   "./",
   "./index.html",

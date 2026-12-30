@@ -111,13 +111,125 @@ const NEWS=[
  {cat:"ulasim",title:"Eskişehir'e yeni tramvay: İhale tarihi belli oldu",sum:"Büyükşehir Belediye Meclisi'nde 8 yeni tramvay alımı için 31 Aralık'ta ihaleye çıkılacağı açıklandı.",date:"14 Aralık 2026",src:"Sonhaber",url:"https://www.sonhaber.com.tr/eskisehire-yeni-tramvay-mujdesi-ihale-tarihi-belli-oldu"},
  {cat:"sehir",title:"Eskişehir Büyükşehir Belediyesinden 2026'da sosyal belediyecilik seferberliği",sum:"Eğitimden sağlığa, sosyal yardımlardan kültür ve sanat etkinliklerine uzanan çalışmalarla binlerce kişiye ulaşıldı.",date:"21 Aralık 2026",src:"İHA",url:"https://www.iha.com.tr/eskisehir-haberleri/eskisehir-buyuksehir-belediyesinden-2026da-sosyal-belediyecilik-seferberligi-1000017025"}
 ];
-const EVENTS=[
- {d:"2026-12-30",day:"30",mon:"Ara",cat:"etkinlik",title:"Yeni Yıl Pazarı ve Lületaşı Festivali · 6. gün",place:"Hicri Sezen Meydanı, Odunpazarı",desc:"Nigar Agamir, Go Sanat, Pıtrak, Overlock, Uzay Gazinosu ve DJ Efe Çelik sahnede.",src:"Milli İrade",url:"https://www.milliirade.com/eskisehirde-yilbasi-heyecani-hangi-sanatcilar-sahne-alacak"},
- {d:"2026-12-30",day:"30",mon:"Ara",cat:"kultur",title:"Lületaşı Yontu Yarışması Sergisi açılışı · 17.00",place:"Ataol Behramoğlu Kitaplığı ve Edebiyat Müzesi",desc:"Yarışmada hazırlanan 30 eser sanatseverlerle buluşuyor.",src:"Eskişehir.net",url:"https://www.eskisehir.net/odunpazarinda-yeni-yil-coskusu-meydanlara-tasti"},
- {d:"2026-12-31",day:"31",mon:"Ara",cat:"etkinlik",title:"Festivalin son günü · 17.00'ye kadar",place:"Hicri Sezen Meydanı, Odunpazarı",desc:"DJ performansları, buz pateni alanı, kar küresi ve yaklaşık 85 stant.",src:"Milli İrade",url:"https://www.milliirade.com/eskisehirdeki-yilbasi-pazari-cevre-illerden-ziyaretci-cekti"},
- {d:"2026-12-25",end:"2026-12-31",day:"25–31",mon:"Ara",cat:"kultur",title:"2. Uluslararası Odunpazarı Lületaşı Festivali",place:"Odunpazarı",desc:"Lületaşı yontu yarışması, atölyeler, konserler ve dans gösterileri.",src:"Milli İrade",url:"https://www.milliirade.com/eskisehirdeki-yilbasi-pazari-cevre-illerden-ziyaretci-cekti"}
-];
 const CATNAME={kultur:"Kültür & Sanat",ulasim:"Ulaşım",sehir:"Şehir",etkinlik:"Etkinlik",egitim:"Eğitim"};
+
+/* ---------- v3: Yaklaşan etkinlikler (bilet siteleri ve kaynak sayfalardan doğrulandı, 30 Aralık 2026) ---------- */
+const BI="https://biletinial.com/tr-tr/", BU="https://www.bubilet.com.tr/eskisehir/etkinlik/";
+const UPCOMING=[
+ {d:"2026-12-30",t:"17:00",cat:"sergi",title:"Lületaşı Yontu Yarışması Sergisi açılışı",who:"2. Uluslararası Odunpazarı Lületaşı Festivali",place:"Ataol Behramoğlu Kitaplığı ve Edebiyat Müzesi",desc:"Yarışmada hazırlanan 30 eser sanatseverlerle buluşuyor.",src:"Eskişehir.net",url:"https://www.eskisehir.net/odunpazarinda-yeni-yil-coskusu-meydanlara-tasti"},
+ {d:"2026-12-30",end:"2026-12-31",cat:"festival",title:"Yeni Yıl Pazarı ve Lületaşı Festivali",who:"Odunpazarı Belediyesi",place:"Hicri Sezen Meydanı, Odunpazarı",desc:"Yaklaşık 85 stant, atölyeler, konserler ve buz pateni alanı; 31 Aralık 17.00'ye kadar.",src:"Milli İrade",url:"https://www.milliirade.com/eskisehirdeki-yilbasi-pazari-cevre-illerden-ziyaretci-cekti"},
+ {d:"2027-01-02",t:"20:00",cat:"tiyatro",title:"Kendime Kıyamam",who:"Eskişehir Büyükşehir Belediyesi Şehir Tiyatroları",place:"Büyükşehir Belediyesi Sanat ve Kültür Merkezi (Opera)",desc:"Şehir Tiyatroları'nın yeni yılın ilk oyunu; 3 Ocak saat 18.00'de yeniden sahneleniyor.",src:"2 Eylül",url:"https://www.2eylul.com.tr/sehir-tiyatrolarinda-ocak-programi-belli-oldu"},
+ {d:"2027-01-03",t:"13:00",cat:"cocuk",title:"Ağustos Böceği ile Karınca",who:"Çocuk oyunu",place:"Artcorner Sahne",price:"448 ₺",src:"Biletinial",url:BI+"tiyatro/agustos-bocegi-ile-karinca-onc",ticket:1},
+ {d:"2027-01-05",t:"18:00",cat:"soylesi",title:"İz Bırakanlar Söyleşisi: Celal Şengör",who:"Prof. Dr. Celal Şengör",place:"EBB Şehir Tiyatroları Genco Erkal Sahnesi",desc:"Büyükşehir Belediyesi ve Kent Konseyi Gençlik Meclisi iş birliğiyle.",src:"Eskişehir.net",url:"https://www.eskisehir.net/celal-sengor-eskisehire-geliyor-soylesinin-tarihi-belli-oldu"},
+ {d:"2027-01-05",t:"20:00",cat:"tiyatro",title:"Karanlıktan Bahsetmek Yok",who:"Eskişehir Büyükşehir Belediyesi Şehir Tiyatroları",place:"Haldun Dormen Sahnesi, Haller Gençlik Merkezi",desc:"5, 6 ve 7 Ocak tarihlerinde saat 20.00'de.",src:"2 Eylül",url:"https://www.2eylul.com.tr/sehir-tiyatrolarinda-ocak-programi-belli-oldu"},
+ {d:"2027-01-07",t:"10:30",cat:"cocuk",title:"Hep İyi Ol",who:"Odunpazarı Belediye Tiyatrosu · çocuk oyunu",place:"Hasan Polatkan Kültür Merkezi",price:"75 ₺",src:"Biletinial",url:BI+"tiyatro/hep-iyi-ol",ticket:1},
+ {d:"2027-01-08",t:"20:30",cat:"soylesi",title:"Meksika Açmazı – İyi Misin?",who:"Meksika Açmazı (çekimli talk-show)",place:"Hasan Polatkan Kültür Merkezi",price:"1.250 ₺",src:"Biletinial",url:BI+"tiyatro/meksika-acmazi-talk-show",ticket:1},
+ {d:"2027-01-08",t:"21:00",cat:"konser",title:"JOKER Konseri",who:"Joker",place:"Holly Garden Eskişehir",price:"455 ₺'den itibaren",src:"Bubilet",url:BU+"joker-konseri",ticket:1},
+ {d:"2027-01-09",cat:"sergi",title:"Elif Deneç Kişisel Sergisi",who:"Elif Deneç",place:"Opus XI, Odunpazarı",desc:"Bağımsız kültür-sanat alanı Opus XI'in 2026-2027 sezon programında.",src:"Sonhaber",url:"https://www.sonhaber.com.tr/eskisehirde-sanat-dolu-yeni-sezon-opus-xiin-etkinlik-takvimi-belli-oldu"},
+ {d:"2027-01-09",t:"20:00",cat:"tiyatro",title:"Kederli Kadınlar Kulübü",who:"Odunpazarı Belediye Tiyatrosu",place:"Yunus Emre Kültür ve Sanat Merkezi",price:"150 ₺",src:"Biletinial",url:BI+"tiyatro/kederli-kadinlar-kulubu-odunpazari-bel",ticket:1},
+ {d:"2027-01-10",t:"19:30",cat:"konser",title:"Kalben Konseri",who:"Kalben · “Kayıp Aşıklar Ülkesi”",place:"Holly Stone Performance Hall Eskişehir",price:"791 ₺'den itibaren",src:"Bubilet",url:BU+"kalben-konseri",ticket:1},
+ {d:"2027-01-10",cat:"sergi",title:"Eskişehir Antika Pazarı",who:"Eskişehir Antikacılar Derneği",place:"Espark Açık Otopark",desc:"Antika, koleksiyon ve nostaljik objeler. 2027'de her ayın ikinci pazarı: 14 Şubat, 14 Mart…",src:"Eskişehir.net",url:"https://www.eskisehir.net/eskisehirde-2027-yili-boyunca-her-ay-antika-pazari-kurulacak"},
+ {d:"2027-01-13",t:"20:00",cat:"standup",title:"Tahsin Hasoğlu Stand-up",who:"Tahsin Hasoğlu",place:"Hasan Polatkan Kültür Merkezi",price:"1.000 ₺'den itibaren",src:"Bubilet",url:BU+"tahsin-hasoglu",ticket:1},
+ {d:"2027-01-14",t:"13:30",cat:"cocuk",title:"Pablo (Prömiyer)",who:"Odunpazarı Belediye Tiyatrosu · çocuk oyunu",place:"Hasan Polatkan Kültür Merkezi",price:"75 ₺",desc:"Diğer gösterimler: 21 Ocak 10.30 ve 31 Ocak 13.00 (karne hediyesi, ücretsiz).",src:"Biletinial",url:BI+"tiyatro/pablo-odunpazari-bb",ticket:1},
+ {d:"2027-01-15",t:"20:00",cat:"tiyatro",title:"Özel Bir Rica",who:"Turne tiyatro oyunu · komedi",place:"Vehbi Koç Kongre Merkezi",price:"1.305 ₺'den itibaren",src:"Bubilet",url:BU+"ozel-bir-rica",ticket:1},
+ {d:"2027-01-15",t:"20:00",cat:"tiyatro",title:"İçimizdeki Şeytan",who:"Turne tiyatro oyunu",place:"Hasan Polatkan Kültür Merkezi",price:"858 ₺",src:"Biletinial",url:BI+"tiyatro/icimizdeki-seytan",ticket:1},
+ {d:"2027-01-15",t:"21:00",cat:"konser",title:"PERMA Konseri",who:"PERMA · PERMAVERSE turnesi",place:"Holly Stone Performance Hall Eskişehir",src:"Bubilet",url:BU+"perma",ticket:1},
+ {d:"2027-01-16",t:"20:00",cat:"tiyatro",title:"Fabrika / Doğaçlama Vardiyası (Prömiyer)",who:"Odunpazarı Belediye Tiyatrosu · doğaçlama",place:"Yunus Emre Kültür ve Sanat Merkezi",price:"150 ₺",desc:"23 Ocak 20.00'de yeniden sahneleniyor.",src:"Biletinial",url:BI+"tiyatro/fabrika-dogaclama-vardiyasi-odunpazari-bb",ticket:1},
+ {d:"2027-01-16",t:"20:30",cat:"standup",title:"Fazla Omzu Olan Var Mı?",who:"Yasemin Sakallıoğlu",place:"Vehbi Koç Kongre Merkezi",price:"1.500 ₺'den itibaren",src:"Biletinial",url:BI+"tiyatro/yasemin-sakallioglu-fazla-omzu-olan-var-mi",ticket:1},
+ {d:"2027-01-16",t:"21:30",cat:"konser",title:"Ayna Konseri",who:"Ayna",place:"Milyon Performance Hall Eskişehir",price:"560 ₺",src:"Bubilet",url:BU+"ayna-konseri",ticket:1},
+ {d:"2027-01-17",t:"19:00",cat:"tiyatro",title:"1984",who:"Turne tiyatro oyunu",place:"Hasan Polatkan Kültür Merkezi",price:"1.008 ₺",src:"Biletinial",url:BI+"tiyatro/1984-cikinti",ticket:1},
+ {d:"2027-01-17",t:"20:00",cat:"konser",title:"HiraiZerdüş Konseri",who:"HiraiZerdüş",place:"Vehbi Koç Kongre Merkezi",price:"1.250 ₺'den itibaren",src:"Bubilet",url:BU+"hiraizerdus-konseri",ticket:1},
+ {d:"2027-01-17",end:"2027-02-05",cat:"sergi",title:"“RUSH” Sergisi",who:"Açık çağrıyla seçilen sanatçılar",place:"Opus XI, Odunpazarı",desc:"17 Ocak – 5 Şubat 2027 arasında ziyaret edilebilir.",src:"Sonhaber",url:"https://www.sonhaber.com.tr/eskisehirde-sanat-dolu-yeni-sezon-opus-xiin-etkinlik-takvimi-belli-oldu"},
+ {d:"2027-01-19",t:"20:00",cat:"tiyatro",title:"Düş Payı",who:"Murat Akkoyunlu ve Fatih Koyunoğlu",place:"Vehbi Koç Kongre Merkezi",price:"1.206 ₺",desc:"Bir Sait Faik / Orhan Kemal buluşması.",src:"Biletinial",url:BI+"tiyatro/dus-payi",ticket:1},
+ {d:"2027-01-21",t:"20:00",cat:"standup",title:"Berkan Aytekin Tek Kişilik Stand Up",who:"Berkan Aytekin",place:"Mahfil Sahne",price:"500 ₺'den itibaren",src:"Bubilet",url:BU+"berkan-aytekin-tek-kisilik-stand-up",ticket:1},
+ {d:"2027-01-21",t:"20:00",cat:"tiyatro",title:"Yeraltından Notlar",who:"Turne tiyatro oyunu",place:"Hasan Polatkan Kültür Merkezi",price:"450 ₺",src:"Biletinial",url:BI+"tiyatro/yeraltindan-notlar-tiyatro-gosterisi",ticket:1},
+ {d:"2027-01-22",t:"20:30",cat:"konser",title:"Erdal Erzincan & Aşk-ı Muhabbet",who:"Erdal Erzincan ve Aşk-ı Muhabbet",place:"Vehbi Koç Kongre Merkezi",price:"1.500 ₺'den itibaren",src:"Bubilet",url:BU+"erdal-erzincan-ask-i-muhabbet",ticket:1},
+ {d:"2027-01-22",t:"20:30",cat:"konser",title:"Cevdet Bağca Konseri",who:"Cevdet Bağca",place:"Yunus Emre Kültür ve Sanat Merkezi",price:"850 ₺'den itibaren",src:"Bubilet",url:BU+"cevdet-bagca-konseri",ticket:1},
+ {d:"2027-01-22",t:"22:00",cat:"konser",title:"Yedinci Ev Konseri",who:"Yedinci Ev",place:"SPR Pub Eskişehir",price:"250 ₺'den itibaren",src:"Bubilet",url:BU+"yedinci-ev-konseri",ticket:1},
+ {d:"2027-01-22",t:"22:30",cat:"konser",title:"Yüksek Sadakat Konseri",who:"Yüksek Sadakat",place:"Holly Stone Performance Hall Eskişehir",price:"560 ₺'den itibaren",src:"Bubilet",url:BU+"yuksek-sadakat-konseri",ticket:1},
+ {d:"2027-01-23",t:"18:00",cat:"tiyatro",title:"Ballı Süt",who:"Turne tiyatro oyunu",place:"Vehbi Koç Kongre Merkezi",price:"1.261 ₺",src:"Biletinial",url:BI+"tiyatro/balli-sut",ticket:1},
+ {d:"2027-01-23",t:"20:30",cat:"standup",title:"Pınar Fidan Stand Up",who:"Pınar Fidan",place:"Hasan Polatkan Kültür Merkezi",price:"840 ₺",src:"Biletinial",url:BI+"tiyatro/pinar-fidan-stand-up-modasahne",ticket:1},
+ {d:"2027-01-23",t:"21:45",cat:"konser",title:"Başar Keklik Konseri",who:"Başar Keklik",place:"Holly Stone Performance Hall Eskişehir",price:"499 ₺",src:"Biletinial",url:BI+"muzik/basar-keklik",ticket:1},
+ {d:"2027-01-23",t:"22:00",cat:"konser",title:"Flört Konseri",who:"Flört",place:"İzole",price:"350 ₺'den itibaren",src:"Bubilet",url:BU+"flort-konseri",ticket:1},
+ {d:"2027-01-27",cat:"konser",title:"Emrah Koçak Klasik Gitar Konseri",who:"Emrah Koçak",place:"Opus XI, Odunpazarı",src:"Sonhaber",url:"https://www.sonhaber.com.tr/eskisehirde-sanat-dolu-yeni-sezon-opus-xiin-etkinlik-takvimi-belli-oldu"},
+ {d:"2027-01-28",t:"21:45",cat:"konser",title:"“Düş Sokağı Sakini” Murat Çelik Konseri",who:"Murat Çelik",place:"SPR Pub Eskişehir",price:"525 ₺'den itibaren",src:"Bubilet",url:BU+"murat-celik-konseri",ticket:1},
+ {d:"2027-01-29",t:"20:00",cat:"tiyatro",title:"Pasta Yesinler ya da Marie Antoinette",who:"Baba Sahne · turne",place:"Eskişehir Atatürk Kültür Sanat ve Kongre Merkezi",price:"2.005 ₺'den itibaren",src:"Bubilet",url:BU+"pasta-yesinler",ticket:1},
+ {d:"2027-01-29",t:"20:00",cat:"standup",title:"Yunus Emre Gündüz – 4. Gösteri",who:"Yunus Emre Gündüz",place:"Fakülte Osmangazi",price:"496 ₺'den itibaren",src:"Bubilet",url:BU+"yunus-emre-gunduz-4-gosteri-stand-up",ticket:1},
+ {d:"2027-01-31",t:"13:00",cat:"cocuk",title:"Pablo (Karne Hediyesi · Ücretsiz)",who:"Odunpazarı Belediye Tiyatrosu · çocuk oyunu",place:"Hasan Polatkan Kültür Merkezi",price:"Ücretsiz",src:"Biletinial",url:BI+"tiyatro/pablo-odunpazari-bb",ticket:1},
+ {d:"2027-01-31",t:"20:00",cat:"tiyatro",title:"Mahşer-i Cümbüş",who:"Turne tiyatro oyunu",place:"Hasan Polatkan Kültür Merkezi",price:"1.120 ₺",src:"Biletinial",url:BI+"tiyatro/mahseri-cumbus-sanart",ticket:1},
+ {d:"2027-01-31",cat:"konser",title:"“Diyaloglar”: Flüt ve Arp Konseri",who:"Aslıhan And Say (flüt) ve Ece Yavaş (arp)",place:"Opus XI, Odunpazarı",desc:"20. yüzyıl Fransız ve İtalyan oda müziği.",src:"Sonhaber",url:"https://www.sonhaber.com.tr/eskisehirde-sanat-dolu-yeni-sezon-opus-xiin-etkinlik-takvimi-belli-oldu"},
+ {d:"2027-02-03",end:"2027-02-07",cat:"festival",title:"Eskişehir Dans Festivali (EDF Turkey) 2027",who:"14. EDF Turkey",place:"Tasigo Hotel Eskişehir",desc:"3–7 Şubat: on dans türü, uluslararası eğitmenler, 100'den fazla atölye ve partiler.",src:"Biletix",url:"https://www.biletix.com/etkinlik/6ZG00/TURKIYE/tr",ticket:1},
+ {d:"2027-02-05",t:"20:30",cat:"konser",title:"Kıraç Konseri",who:"Kıraç",place:"Eskişehir Atatürk Kültür Sanat ve Kongre Merkezi",price:"2.100 ₺'den itibaren",src:"Bubilet",url:BU+"kirac-konseri",ticket:1},
+ {d:"2027-02-05",t:"20:30",cat:"konser",title:"Candles and Echoes: Sezen Aksu Şarkıları",who:"Candles and Echoes",place:"Vehbi Koç Kongre Merkezi",price:"445 ₺'den itibaren",src:"Bubilet",url:BU+"candles-and-echoes-sezen-aksu-sarkilari",ticket:1},
+ {d:"2027-02-05",t:"21:30",cat:"konser",title:"Kum Konseri – Son Turne",who:"Kum",place:"Holly Garden Eskişehir",price:"250 ₺'den itibaren",src:"Bubilet",url:BU+"-kum-konseri-",ticket:1},
+ {d:"2027-02-07",t:"15:00",cat:"cocuk",title:"Burak Onurlu Oyunlu Şarkılar Çocuk Konseri",who:"Burak Onurlu",place:"Odunpazarı Belediyesi 100. Yıl Kültür Merkezi",price:"840 ₺'den itibaren",src:"Bubilet",url:BU+"burak-onurlu-oyunlu-sarkilar-cocuk-konseri",ticket:1},
+ {d:"2027-02-14",t:"20:00",cat:"konser",title:"Ferman Akgül Akustik Konser",who:"Ferman Akgül (maNga) · Sevgililer Günü Özel",place:"Vehbi Koç Kongre Merkezi",price:"540 ₺'den itibaren",src:"Bubilet",url:BU+"ferman-akgul-solo-konser-",ticket:1},
+ {d:"2027-02-16",t:"21:00",cat:"standup",title:"Özgür Turhan – Yepyenisi",who:"Özgür Turhan",place:"Hasan Polatkan Kültür Merkezi",price:"1.232 ₺",src:"Biletinial",url:BI+"tiyatro/ozgur-turhan-yepyenisi",ticket:1},
+ {d:"2027-02-23",t:"21:00",cat:"standup",title:"Ali Congun – Adliye Çayı Stand Up",who:"Ali Congun",place:"Hasan Polatkan Kültür Merkezi",price:"1.120 ₺",src:"Biletinial",url:BI+"tiyatro/ali-congun-adliye-cayi-stand-up",ticket:1},
+ {d:"2027-02-24",t:"20:30",cat:"tiyatro",title:"Etekler ve Pantolonlar",who:"Turne tiyatro oyunu · komedi",place:"Hasan Polatkan Kültür Merkezi",price:"1.500 ₺",src:"Biletinial",url:BI+"tiyatro/etekler-ve-pantolonlar",ticket:1},
+ {d:"2027-02-25",t:"21:00",cat:"tiyatro",title:"Kirli Sepeti",who:"Turne gösterisi",place:"Vehbi Koç Kongre Merkezi",price:"1.000 ₺'den itibaren",src:"Biletinial",url:BI+"tiyatro/kirli-sepeti",ticket:1},
+ {d:"2027-02-27",t:"20:30",cat:"standup",title:"Fazlı Polat – Şaka Şaka",who:"Fazlı Polat",place:"Odunpazarı Belediyesi 100. Yıl Kültür Merkezi",price:"1.000 ₺",src:"Biletinial",url:BI+"tiyatro/fazli-polat-saka-saka-stand-up",ticket:1},
+ {d:"2027-03-01",t:"20:00",cat:"tiyatro",title:"Kaç Baba Kaç",who:"Turne tiyatro oyunu",place:"Vehbi Koç Kongre Merkezi",price:"1.315 ₺",src:"Biletinial",url:BI+"tiyatro/kac-baba-kac-tiyatro-oyunu",ticket:1},
+ {d:"2027-03-02",t:"20:00",cat:"tiyatro",title:"Oradan Bakınca Mutluyuz",who:"Turne tiyatro oyunu",place:"Eskişehir Büyükşehir Belediyesi (Opera Binası)",price:"1.620 ₺",src:"Biletinial",url:BI+"tiyatro/oradan-bakinca-mutluyuz",ticket:1},
+ {d:"2027-03-16",t:"20:30",cat:"tiyatro",title:"Veda Yemeği",who:"Turne tiyatro oyunu",place:"Hasan Polatkan Kültür Merkezi",price:"1.300 ₺",src:"Biletinial",url:BI+"tiyatro/veda-yemegi",ticket:1},
+ {d:"2027-03-23",t:"20:30",cat:"tiyatro",title:"ONE MORE",who:"Giray Altınok, Kerem Özdoğan ve Doğan Akdoğan",place:"Eskişehir Atatürk Kültür Sanat ve Kongre Merkezi",price:"1.400 ₺'den itibaren",desc:"Polisiye komedi.",src:"Bubilet",url:BU+"one-more",ticket:1},
+ {d:"2027-03-25",t:"20:30",cat:"standup",title:"Ersin Korkut – Ben mi Yapmışım?",who:"Ersin Korkut",place:"Hasan Polatkan Kültür Merkezi",price:"800 ₺",src:"Biletinial",url:BI+"tiyatro/ben-mi-yapmisim",ticket:1},
+ {d:"2027-03-26",t:"20:00",cat:"konser",title:"Tolga Çandar – Maksat Muhabbet",who:"Tolga Çandar",place:"Hasan Polatkan Kültür Merkezi",price:"900 ₺",src:"Biletinial",url:BI+"muzik/tolga-candar-maksat-muhabbet",ticket:1},
+ {d:"2027-03-26",t:"21:30",cat:"konser",title:"Pinhani Konseri",who:"Pinhani",place:"Holly Stone Performance Hall Eskişehir",price:"800 ₺",src:"Bubilet",url:BU+"-pinhani-konseri",ticket:1},
+ {d:"2027-03-26",t:"21:30",cat:"konser",title:"Yaşlı Amca Konseri",who:"Yaşlı Amca",place:"Milyon Performance Hall Eskişehir",price:"560 ₺",src:"Bubilet",url:BU+"yasli-amca",ticket:1},
+ {d:"2027-03-27",t:"20:30",cat:"konser",title:"Soner Arıca Konseri",who:"Soner Arıca",place:"Vehbi Koç Kongre Merkezi",price:"1.500 ₺'den itibaren",src:"Bubilet",url:BU+"soner-arica-konseri-",ticket:1},
+ {d:"2027-03-28",t:"20:30",cat:"konser",title:"Emre Aydın Konseri",who:"Emre Aydın",place:"Eskişehir Atatürk Kültür Sanat ve Kongre Merkezi",price:"1.200 ₺'den itibaren",src:"Bubilet",url:BU+"emre-aydin-konseri",ticket:1}
+];
+
+const ECAT={konser:"Konser",tiyatro:"Tiyatro",standup:"Stand-up",soylesi:"Söyleşi",festival:"Festival",cocuk:"Çocuk",sergi:"Sergi"};
+const MONS=["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"];
+const MONL=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+const DAYS=["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
+function isoOf(dt){ return dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0"); }
+function todayIso(){ return isoOf(new Date()); }
+function addDays(iso,n){ const p=iso.split("-").map(Number); return isoOf(new Date(p[0],p[1]-1,p[2]+n)); }
+function dObj(iso){ const p=iso.split("-").map(Number); return new Date(p[0],p[1]-1,p[2]); }
+function evEnd(e){ return e.end||e.d; }
+function upcomingEvents(){ const t=todayIso(); const k=e=>e.d<t?t:e.d; return UPCOMING.filter(e=>evEnd(e)>=t).sort((a,b)=>k(a).localeCompare(k(b)) || (a.t||"99:99").localeCompare(b.t||"99:99")); }
+function fmtDay(iso){ const d=dObj(iso); return d.getDate()+" "+MONL[d.getMonth()]+" "+DAYS[d.getDay()]; }
+function fmtRange(e){ if(!e.end) return fmtDay(e.d)+(e.t?" · "+e.t:""); const a=dObj(e.d), b=dObj(e.end); return a.getDate()+(a.getMonth()===b.getMonth()?"":" "+MONL[a.getMonth()])+"–"+b.getDate()+" "+MONL[b.getMonth()]; }
+function dateBox(e){ const a=dObj(e.d); const day=e.end ? a.getDate()+"–"+dObj(e.end).getDate() : String(a.getDate()); return '<div class="datebox"><b style="font-size:'+(day.length>2?"1.05rem":"1.6rem")+'">'+day+'</b><span>'+MONS[a.getMonth()]+'</span></div>'; }
+function venueMap(place){ return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(place.replace(/,.*$/,"")+" Eskişehir"); }
+function evCard(e){
+  return '<article class="evc">'+dateBox(e)+'<div class="evc-b">'
+   +'<div class="evc-top"><span class="cat2 ec-'+e.cat+'">'+ECAT[e.cat]+'</span>'+(e.price?'<span class="evc-price">'+esc(e.price)+'</span>':"")+'</div>'
+   +'<h3>'+esc(e.title)+'</h3>'
+   +(e.who?'<p class="evc-who">'+esc(e.who)+'</p>':"")
+   +'<p class="evc-meta">'+ic("calendar")+'<span>'+esc(fmtRange(e))+'</span></p>'
+   +'<p class="evc-meta">'+ic("pin")+'<span>'+esc(e.place)+'</span></p>'
+   +(e.desc?'<p class="evc-desc">'+esc(e.desc)+'</p>':"")
+   +'<div class="evc-acts"><a class="btn coral" href="'+e.url+'" target="_blank" rel="noopener">'+ic("ext")+(e.ticket?"Bilet Al":"Detaylar")+'</a>'
+   +'<a class="btn ghost" href="'+venueMap(e.place)+'" target="_blank" rel="noopener">'+ic("map")+'Haritada aç</a></div>'
+   +'<p class="evc-src">Kaynak: '+esc(e.src)+'</p>'
+   +'</div></article>';
+}
+function locSuffix(place){
+  const p=place.toLocaleLowerCase("tr");
+  if(/merkezi|merkezii/.test(p)) return "'nde";
+  return "'de";
+}
+function evNewsHtml(e){
+  const t=todayIso();
+  const when = e.d<=addDays(t,6) ? "Eskişehir'de bu hafta" : "Eskişehir'de yakında";
+  let kind = {konser:" konseri",tiyatro:" oyunu",standup:" stand-up gösterisi"}[e.cat]||"";
+  if(kind && e.title.toLocaleLowerCase("tr").includes("stand-up")) kind="";
+  const name = e.cat==="konser" ? e.title.replace(/ Konseri$/,"") : e.title;
+  const venue=e.place.replace(/,.*$/,"");
+  const title = when+": "+name+kind+" "+venue+locSuffix(venue);
+  const sum = fmtRange(e)+" · "+e.place+(e.who?" · "+e.who:"")+(e.price?" · "+e.price:"");
+  return '<a class="news2 evnews" href="'+e.url+'" target="_blank" rel="noopener"><span><span class="cat2 ec-'+e.cat+'">'+ECAT[e.cat]+'</span> <span class="cat2 etkinlik">Etkinlik</span></span><h3>'+esc(title)+'</h3><p>'+esc(sum)+'</p><div class="meta"><span>'+esc(e.src)+(e.ticket?" · Bilet ve detaylar":"")+'</span><span>'+(e.ticket?"Bilet Al →":"Detaylar →")+'</span></div></a>';
+}
+function eventNewsItems(){
+  const list=upcomingEvents().filter(e=>e.ticket);
+  const out=[], perDay={};
+  for(const e of list){ if(out.length>=8) break; perDay[e.d]=(perDay[e.d]||0)+1; if(perDay[e.d]>2) continue; out.push(e); }
+  return out;
+}
 
 /* ---------- Hava durumu ---------- */
 const WX_URL="https://api.open-meteo.com/v1/forecast?latitude=39.7767&longitude=30.5206&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FIstanbul&forecast_days=4";
@@ -211,12 +323,14 @@ function renderToday(){
   renderHomeStops();
 }
 function renderEventToday(){
-  const today=new Date(); const iso=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");
-  let ev=EVENTS.find(e=>e.d===iso) || EVENTS.find(e=>e.d>iso) || EVENTS[EVENTS.length-1];
-  const label = ev.d===iso ? "Günün etkinliği" : (ev.d>iso ? "Yaklaşan etkinlik" : "Sezonun etkinliği");
-  $("eventToday").innerHTML='<div class="sec2"><h2>'+label+'</h2><button data-go="news" data-seg="events">Takvim</button></div>'
-   +'<a class="event-card" href="'+ev.url+'" target="_blank" rel="noopener"><div class="datebox"><b>'+ev.day+'</b><span>'+ev.mon+'</span></div><div><span class="cat2 etkinlik">'+CATNAME[ev.cat]+'</span><h3 style="margin-top:5px">'+esc(ev.title)+'</h3><p>'+esc(ev.place)+' · '+esc(ev.desc)+'</p></div></a>';
-  bindGo($("eventToday"));
+  const t=todayIso();
+  const list=upcomingEvents();
+  const box=$("eventToday");
+  if(!list.length){ box.innerHTML=""; return; }
+  const ev=list[0];
+  const label = ev.d<=t ? "Günün etkinliği" : "Yaklaşan etkinlik";
+  box.innerHTML='<div class="sec2"><h2>'+label+'</h2><button data-go="news" data-seg="events">Tüm etkinlikler</button></div>'+evCard(ev);
+  bindGo(box);
 }
 function renderFeat(){
   $("featPlaces").innerHTML=PLACES.filter(p=>p.partner).map(p=>'<button class="pcard" data-pid="'+p.id+'"><div class="ph" style="background-image:url('+IMG+p.img+'.jpg)"><span class="tag">Anlaşmalı Mekân</span></div><div class="bd"><h3>'+esc(p.name)+'</h3><p>'+esc(p.deal)+'</p></div></button>').join("");
@@ -225,7 +339,7 @@ function renderFeat(){
 function newsHtml(n){
   return '<a class="news2" href="'+n.url+'" target="_blank" rel="noopener"><span><span class="cat2 '+n.cat+'">'+(CATNAME[n.cat]||n.cat)+'</span></span><h3>'+esc(n.title)+'</h3><p>'+esc(n.sum)+'</p><div class="meta"><span>'+esc(n.src)+'</span><span>'+esc(n.date)+'</span></div></a>';
 }
-function renderHomeNews(){ $("homeNews").innerHTML=NEWS.slice(0,3).map(newsHtml).join(""); }
+function renderHomeNews(){ const evs=eventNewsItems().slice(0,2).map(evNewsHtml); $("homeNews").innerHTML=evs.join("")+NEWS.slice(0,3).map(newsHtml).join(""); }
 const STOP_IMG={otogar:"otogar",kentpark:"kentpark",opera:"porsuk",adalar:"adalar",haller:"haller",vecihi:"kanlikavak",gar:"gar",devrim:"devrim",sazova:"sazova",aktif:"sazova2",ugur:"kentpark2",eti:"wax",odunpazari:"odunpazari2",akm:"resadiye",askadasi:"askadasi"};
 function renderHomeStops(){
   $("homeStops").innerHTML=DATA.stops.map((s,i)=>'<button class="pcard" data-stop="'+s.id+'" style="width:190px"><div class="ph" style="height:120px;background-image:url('+IMG+(STOP_IMG[s.id]||"porsuk")+'.jpg)"><span class="tag">'+(i+1)+' / 15</span></div><div class="bd"><h3>'+esc(L(s).name)+'</h3><p>'+esc(L(s).tag)+'</p></div></button>').join("");
@@ -283,19 +397,43 @@ function decorateStops(){
 }
 
 /* ---------- Haberler / Etkinlik ---------- */
-let newsSeg="news", newsCat="all", evCat="all";
+let newsSeg="news", newsCat="all", evCat="all", evWhen="all";
 function renderNewsScreen(){
   $("newsSeg").querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected", b.dataset.seg===newsSeg));
   if(newsSeg==="news"){
-    const cats=[["all","Tümü"],["kultur","Kültür & Sanat"],["ulasim","Ulaşım"],["sehir","Şehir"],["etkinlik","Etkinlik"],["egitim","Eğitim"]];
-    $("newsFilter").innerHTML=cats.map(([k,l])=>'<button data-nc="'+k+'" aria-pressed="'+(newsCat===k)+'">'+l+'</button>').join("");
+    const cats=[["all","Tümü"],["etkinlik","Etkinlikler"],["kultur","Kültür & Sanat"],["ulasim","Ulaşım"],["sehir","Şehir"],["egitim","Eğitim"]];
+    $("newsFilter").innerHTML=cats.map(c=>'<button data-nc="'+c[0]+'" aria-pressed="'+(newsCat===c[0])+'">'+c[1]+'</button>').join("");
     $("newsFilter").querySelectorAll("button").forEach(b=>b.onclick=()=>{ newsCat=b.dataset.nc; renderNewsScreen(); });
-    $("newsBody").innerHTML=NEWS.filter(n=>newsCat==="all"||n.cat===newsCat).map(newsHtml).join("");
+    const evNews=eventNewsItems();
+    let html="";
+    if(newsCat==="etkinlik"){ html=evNews.map(evNewsHtml).join("")+NEWS.filter(n=>n.cat==="etkinlik").map(newsHtml).join(""); }
+    else if(newsCat==="all"){
+      const news=NEWS.slice();
+      html=news.slice(0,1).map(newsHtml).join("")+evNews.slice(0,3).map(evNewsHtml).join("")+news.slice(1,3).map(newsHtml).join("")+evNews.slice(3,6).map(evNewsHtml).join("")+news.slice(3).map(newsHtml).join("")+evNews.slice(6).map(evNewsHtml).join("");
+    } else html=NEWS.filter(n=>n.cat===newsCat).map(newsHtml).join("");
+    $("newsBody").innerHTML=html;
   } else {
-    const cats=[["all","Tümü"],["kultur","Kültür & Sanat"],["etkinlik","Etkinlik"]];
-    $("newsFilter").innerHTML=cats.map(([k,l])=>'<button data-ec="'+k+'" aria-pressed="'+(evCat===k)+'">'+l+'</button>').join("");
-    $("newsFilter").querySelectorAll("button").forEach(b=>b.onclick=()=>{ evCat=b.dataset.ec; renderNewsScreen(); });
-    $("newsBody").innerHTML=EVENTS.filter(e=>evCat==="all"||e.cat===evCat).map(e=>'<a class="event-card" style="margin-bottom:10px" href="'+e.url+'" target="_blank" rel="noopener"><div class="datebox"><b style="font-size:'+(e.day.length>2?"1.05rem":"1.6rem")+'">'+e.day+'</b><span>'+e.mon+'</span></div><div><span class="cat2 '+e.cat+'">'+CATNAME[e.cat]+'</span><h3 style="margin-top:5px">'+esc(e.title)+'</h3><p>'+esc(e.place)+'</p><p>'+esc(e.desc)+'</p><p style="margin-top:4px">Kaynak: '+esc(e.src)+'</p></div></a>').join("");
+    const t=todayIso();
+    const all=upcomingEvents();
+    const whens=[["all","Yaklaşan"],["week","Bu hafta"],["month","Bu ay"]];
+    const cats=[["all","Tümü"]].concat(Object.keys(ECAT).map(k=>[k,ECAT[k]]));
+    $("newsFilter").innerHTML='<div class="evwhen" role="group" aria-label="Tarih aralığı">'+whens.map(w=>'<button data-ew="'+w[0]+'" aria-pressed="'+(evWhen===w[0])+'">'+w[1]+'</button>').join("")+'</div>'
+      +cats.map(c=>'<button data-ec="'+c[0]+'" aria-pressed="'+(evCat===c[0])+'">'+c[1]+'</button>').join("");
+    $("newsFilter").querySelectorAll("[data-ew]").forEach(b=>b.onclick=()=>{ evWhen=b.dataset.ew; renderNewsScreen(); });
+    $("newsFilter").querySelectorAll("[data-ec]").forEach(b=>b.onclick=()=>{ evCat=b.dataset.ec; renderNewsScreen(); });
+    let list=all.filter(e=>evCat==="all"||e.cat===evCat);
+    if(evWhen==="week"){ const lim=addDays(t,6); list=list.filter(e=>e.d<=lim); }
+    if(evWhen==="month"){ const ym=t.slice(0,7); list=list.filter(e=>e.d.slice(0,7)===ym || (e.end && e.end.slice(0,7)===ym)); }
+    let html='<p class="evcount">'+list.length+' etkinlik · tarihe göre sıralı</p>';
+    let lastMon="";
+    list.forEach(e=>{
+      const ref=e.d<t?t:e.d; const m=ref.slice(0,7);
+      if(m!==lastMon){ lastMon=m; html+='<div class="evmonth">'+MONL[Number(ref.slice(5,7))-1]+' '+ref.slice(0,4)+'</div>'; }
+      html+=evCard(e);
+    });
+    if(!list.length) html+='<div class="card small muted">Bu seçimde yaklaşan etkinlik bulunmuyor. “Yaklaşan” ile tüm takvimi görebilirsiniz.</div>';
+    html+='<p class="foot2">Etkinlik bilgileri bilet siteleri ve kaynak sayfalardan 30 Aralık 2026 itibarıyla derlendi. Tarih, saat ve fiyatlar değişebilir; güncel bilgi için bilet sayfasını kontrol edin.</p>';
+    $("newsBody").innerHTML=html;
   }
 }
 $("newsSeg").querySelectorAll("button").forEach(b=>b.onclick=()=>{ newsSeg=b.dataset.seg; renderNewsScreen(); });
