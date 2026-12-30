@@ -1,13 +1,13 @@
 {
   "name": "Cebimdeki Eskişehir+",
   "short_name": "Eskişehir+",
-  "description": "OtobEs26 durakları · Hava durumu · Eskişehir haberleri · Nerede ne yenir",
+  "description": "Bugün Eskişehir · OtobEs26 kültürel keşif · Yakınımda lezzetler · Haberler ve etkinlikler",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#B8ECF5",
-  "theme_color": "#C41E3A",
+  "background_color": "#F5F0E7",
+  "theme_color": "#F5F0E7",
   "lang": "tr",
   "categories": [
     "education",

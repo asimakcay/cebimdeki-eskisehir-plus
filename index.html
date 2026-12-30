@@ -24,16 +24,13 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#C41E3A">
+<meta name="theme-color" content="#F5F0E7">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Cebimdeki Eskişehir+</title>
+<title>Cebimdeki Eskişehir+ · Bugün Eskişehir</title>
 <meta name="apple-mobile-web-app-title" content="Eskişehir+">
 <!-- Inter optional (non-blocking); primary stack is system-ui for offline -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"></noscript>
+<noscript></noscript>
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
 
 <!--
@@ -49,7 +46,7 @@
        self.addEventListener('install',e=>e.waitUntil(caches.open('ce-v2').then(c=>c.addAll(['./','./cebimdeki-eskisehir.html']))));
        self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));
      ve aşağıdaki registerSW() satırının yorumunu kaldır.
-   - Demo: Ben sekmesi → "Konum simülasyonu" aç → Keşfet'te bir durağa "Işınlan".
+   - Gezi Simülasyonu: Ben sekmesi → "Gezi Simülasyonu" aç → Keşfet'te bir durağa "Işınlan".
 
   Depolama: localStorage (anahtar "ce.v2"). Fotoğraflar 640px / JPEG 0.6'ya sıkıştırılır, en fazla 30 adet.
   Koordinatlar yaklaşıktır; sahada doğrulanmalı.
@@ -453,6 +450,8 @@
   .proto-note{font-size:.72rem;color:var(--dim);text-align:center;margin-top:10px}
   .plus-foot{font-size:.72rem;color:var(--dim);text-align:center;margin:18px 0 6px}
 </style>
+<link rel="stylesheet" href="./assets/fonts/fonts.css">
+<link rel="stylesheet" href="./assets/v2.css">
 
 </head>
 <body>
@@ -477,38 +476,94 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 
-<!-- ═══ CEBİMDEKİ ESKİŞEHİR+ : ŞEHİR ÖZETİ ═══ -->
-<section class="screen on" id="s-city" aria-labelledby="h-city">
-  <div class="plus-hero">
-    <div style="display:flex;justify-content:space-between;align-items:center"><span class="plus-badge" style="background:rgba(255,255,255,.22)">✨ PLUS</span><button data-go="me" aria-label="Ben / Ayarlar" style="background:rgba(255,255,255,.22);color:#fff;border:0;border-radius:999px;padding:6px 12px;font-weight:800;font-size:.8rem">👤 Ben</button></div>
-    <h1 id="h-city" style="margin-top:8px">Cebimdeki Eskişehir+</h1>
-    <p>OtobEs26 durakları, günlük hava durumu, şehir haberleri ve Eskişehir lezzetleri tek uygulamada.</p>
-  </div>
-  <div class="plus-quick">
-    <button data-go="explore"><span>🧭</span><span>Duraklar</span></button>
-    <button data-go="food"><span>🥟</span><span>Ne Yenir</span></button>
-    <button data-go="bus"><span>🚌</span><span>Yol Oyunu</span></button>
-    <button data-go="passport"><span>🎫</span><span>Pasaport</span></button>
-  </div>
-  <div class="plus-sec"><h2>☀️ Bugün Eskişehir'de Hava</h2><button id="wxRefresh" aria-label="hava durumunu yenile">↻ Yenile</button></div>
-  <div class="wx" id="wxBox"><p class="muted small">Hava durumu yükleniyor…</p></div>
 
-  <div class="plus-sec"><h2>📰 Eskişehir Haberleri</h2></div>
-  <div class="pchips" id="newsCats" role="group" aria-label="haber kategorisi"></div>
-  <div id="newsList"></div>
+<!-- ═══ v2: BUGÜN ESKİŞEHİR ═══ -->
+<section class="screen on" id="s-city" aria-labelledby="greet">
+  <div class="v2-top">
+    <div>
+      <div class="v2-kicker">Cebimdeki Eskişehir+</div>
+      <div class="v2-greet" id="greet">Merhaba</div>
+      <div class="v2-date" id="todayDate"></div>
+    </div>
+    <div class="v2-actions">
+      <button class="iconbtn" data-theme-btn aria-label="Temayı değiştir"></button>
+      <button class="iconbtn" data-go="me" aria-label="Profil ve ayarlar"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
+    </div>
+  </div>
 
-  <div class="plus-sec"><h2>🤝 Öne Çıkan Mekânlar</h2><button data-go="food">Tümü →</button></div>
-  <div id="featPlaces"></div>
-  <p class="plus-foot">Cebimdeki Eskişehir+ prototipi · Hava durumu: Open-Meteo · Haberler ilgili kaynaklara bağlantı verir · İş birliği kartları demo amaçlıdır.</p>
+  <div class="hero-card" style="background-image:url(assets/img/porsuk.jpg)">
+    <span class="brand">Bugün Eskişehir</span>
+    <div class="wx2" id="wxNow"><div class="d">Hava durumu yükleniyor…</div></div>
+    <div class="tip2" id="wxTip"></div>
+    <div class="wx-days2" id="wxDays"></div>
+    <div class="small" id="wxInfo" style="opacity:.8;margin-top:6px"></div>
+  </div>
+
+  <div class="quick2">
+    <button data-go="guide"><span class="qi k"><svg class="ic" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg></span><span>Nöbetçi Eczane</span></button>
+    <button data-go="guide"><span class="qi"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 17l-2 4M15 17l2 4"/></svg></span><span>Ulaşım</span></button>
+    <button data-go="food" data-food="near"><span class="qi g"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span>Yakınımda</span></button>
+    <button data-go="guide"><span class="qi k"><svg class="ic" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span>Acil</span></button>
+  </div>
+
+  <div id="eventToday"></div>
+
+  <div class="sec2"><h2>Cebimdeki Avantajlar</h2><button data-go="food" data-food="partner">Tümü</button></div>
+  <div class="hscroll" id="featPlaces"></div>
+
+  <div class="sec2"><h2>Kültürel Keşif · OtobEs26</h2><button data-go="explore">15 durak</button></div>
+  <div class="hscroll" id="homeStops"></div>
+
+  <div class="sec2"><h2>Rotalar</h2><button data-go="routes">Tümü</button></div>
+  <div class="guide-grid">
+    <button class="guide-tile" data-go="routes" data-mode="ogrenci"><div class="qi"><svg class="ic" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></div><b>Öğrenci</b><span>Ekonomik lezzet, çalışma kafeleri</span></button>
+    <button class="guide-tile" data-go="routes" data-mode="aile"><div class="qi"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5.5 6.5-5.5s5.5 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/></svg></div><b>Aile &amp; Ziyaretçi</b><span>1 günlük ve hafta sonu rotaları</span></button>
+    <button class="guide-tile" data-go="routes" data-mode="kultur"><div class="qi"><svg class="ic" viewBox="0 0 24 24"><path d="M3 21h18M4 10h16M12 3 3 8h18z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/></svg></div><b>Kültür</b><span>Müzeler ve tarihi sokaklar</span></button>
+    <button class="guide-tile" data-go="bus"><div class="qi"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 18v3M16 18v3"/></svg></div><b>Yol Oyunu</b><span>Bilmece, Eskişehir ağzı</span></button>
+  </div>
+
+  <div class="sec2"><h2>Şehirden haberler</h2><button data-go="news">Tümü</button></div>
+  <div id="homeNews"></div>
+  <p class="foot2">Cebimdeki Eskişehir+ · Hava durumu: Open-Meteo · Görseller: Wikimedia Commons (açık lisanslar)<br>Özel Atayurt Okulları · Geliştirici: Asım Akçay</p>
 </section>
 
-<!-- ═══ CEBİMDEKİ ESKİŞEHİR+ : NEREDE NE YENİR ═══ -->
+<!-- ═══ v2: NE YENİR / YAKINIMDA ═══ -->
 <section class="screen" id="s-food" aria-labelledby="h-food">
-  <div class="top"><div><h1 id="h-food">Eskişehir'de Nerede Ne Yenir?</h1><p class="muted small">Çibörek, balaban, met helvası, boza ve kafeler</p></div><span style="font-size:2rem">🥟</span></div>
-  <div class="pchips" id="foodCats" role="group" aria-label="lezzet kategorisi"></div>
-  <div class="pchips" id="foodAreas" role="group" aria-label="semt"></div>
+  <div class="v2-top"><div><div class="v2-kicker">Yakınımda</div><h1 id="h-food">Nerede Ne Yenir?</h1><p class="muted small" id="placeCount"></p></div><button class="iconbtn" data-theme-btn aria-label="Temayı değiştir"></button></div>
+  <div class="chips2" id="foodCats" role="group" aria-label="lezzet"></div>
+  <div class="chips2" id="foodAreas" role="group" aria-label="semt"></div>
+  <p class="loc-note" id="foodLoc"></p>
   <div id="placeList"></div>
-  <p class="plus-foot">Mekân bilgileri kamuya açık kaynaklardan derlenmiştir. "İş Birliği · Prototip" kartları ve indirim kodları örnektir; gerçek bir anlaşma değildir.</p>
+  <p class="foot2">Mekân konumları OpenStreetMap verileriyle eşleştirilmiştir. Anlaşmalı mekân avantajları kasada QR kod veya avantaj kodu gösterilerek kullanılır.</p>
+</section>
+
+<!-- ═══ v2: HABERLER & ETKİNLİK ═══ -->
+<section class="screen" id="s-news" aria-labelledby="h-news">
+  <div class="v2-top"><div><div class="v2-kicker">Şehirde Ne Var</div><h1 id="h-news">Haberler &amp; Etkinlikler</h1></div><button class="iconbtn" data-go="guide" aria-label="Şehir rehberi"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button></div>
+  <div class="seg" id="newsSeg" role="tablist"><button role="tab" data-seg="news" aria-selected="true">Haberler</button><button role="tab" data-seg="events" aria-selected="false">Etkinlik Takvimi</button></div>
+  <div class="chips2" id="newsFilter"></div>
+  <div id="newsBody"></div>
+  <div class="sec2"><h2>Şehir Rehberi</h2><button data-go="guide">Aç</button></div>
+  <p class="foot2">Haberler ve etkinlikler ilgili kaynaklara bağlantı verir.</p>
+</section>
+
+<!-- ═══ v2: ŞEHİR REHBERİ ═══ -->
+<section class="screen" id="s-guide" aria-labelledby="h-guide">
+  <div class="top"><button class="btn ghost sm" data-go="news">← Geri</button><h1 id="h-guide" style="font-size:1.4rem">Şehir Rehberi</h1><span></span></div>
+  <div class="guide-grid" id="guideTiles"></div>
+  <div class="sec2"><h2>Acil numaralar</h2></div>
+  <div id="emergency"></div>
+  <div class="sec2"><h2>OtobEs26</h2></div>
+  <div class="card"><p id="otobesInfo"></p><button class="btn teal sm" style="margin-top:10px" data-go="explore">Durakları gör</button></div>
+  <div class="sec2"><h2>Müzeler ve parklar</h2></div>
+  <div id="musList"></div>
+</section>
+
+<!-- ═══ v2: ROTALAR ═══ -->
+<section class="screen" id="s-routes" aria-labelledby="h-routes">
+  <div class="top"><button class="btn ghost sm" data-go="city">← Geri</button><h1 id="h-routes" style="font-size:1.4rem">Rotalar</h1><span></span></div>
+  <div class="mode-tabs" id="modeTabs" role="tablist"><button role="tab" data-mode="ogrenci">Öğrenci</button><button role="tab" data-mode="aile">Aile &amp; Ziyaretçi</button><button role="tab" data-mode="kultur">Kültür</button></div>
+  <div id="routeList"></div>
 </section>
 
 <!-- KEŞFET -->
@@ -622,7 +677,7 @@
   <div class="card">
     <div class="toggle"><span data-i18n="lang">Dil / Language</span><button class="btn ghost sm" id="langBtn">EN</button></div>
     <div class="toggle"><span data-i18n="bigText">Büyük yazı</span><button class="sw" role="switch" aria-checked="false" id="bigSw" aria-label="büyük yazı"></button></div>
-    <div class="toggle"><span data-i18n="sim">Konum simülasyonu (demo)</span><button class="sw" role="switch" aria-checked="false" id="simSw" aria-label="simülasyon"></button></div>
+    <div class="toggle"><span data-i18n="sim">Gezi Simülasyonu</span><button class="sw" role="switch" aria-checked="false" id="simSw" aria-label="simülasyon"></button></div>
     <div class="toggle"><span data-i18n="notifyNear">Durağa yaklaşınca bildirim</span><button class="sw" role="switch" aria-checked="false" id="notifySw" aria-label="bildirim"></button></div>
     <p class="small muted" style="margin:0 0 8px;padding:0 2px" data-i18n="notifyHint">Uygulama açıkken çalışır</p>
     <div class="toggle" id="installRow"><span data-i18n="install">Ana ekrana ekle</span><button class="btn ghost sm" id="installBtn" data-i18n="add">Ekle</button></div>
@@ -650,11 +705,11 @@
 </section>
 
 <nav aria-label="ana menü">
-  <button data-nav="city" aria-current="page"><span>🏙️</span><span>Ana Sayfa</span></button>
-  <button data-nav="explore"><span>🧭</span><span>Duraklar</span></button>
-  <button data-nav="food"><span>🥟</span><span>Ne Yenir</span></button>
-  <button data-nav="bus"><span>🚌</span><span>Yol Oyunu</span></button>
-  <button data-nav="passport"><span>🎫</span><span>Pasaport</span></button>
+  <button data-nav="city" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg><span>Bugün</span></button>
+  <button data-nav="explore"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span>Keşfet</span></button>
+  <button data-nav="food"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Yakınımda</span></button>
+  <button data-nav="news"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Gündem</span></button>
+  <button data-nav="passport"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 7c2 .6 3.5 2 4 4H6c.5-2 2-3.4 4-4z"/><path d="M5 18h14v3H5z"/></svg><span>Pasaport</span></button>
 </nav>
 
 
@@ -751,11 +806,11 @@ function newlyUnlockedBadges(){
 
 /* ═══════════════════════ I18N ═══════════════════════ */
 const I18N = {
-  tr:{explore:"Keşfet",passport:"Pasaport",bus:"Otobüs",me:"Ben",roadGame:"Yol Oyunu",busMode:"Otobüs Modu",back:"Geri",open:"Aç",nextStop:"Sıradaki durak",fAll:"Tümü",fTodo:"Kalan",fDone:"Tamamlanan",fFav:"Favoriler",fact:"Bilgi",fun:"Biliyor muydun?",legend:"Efsane / anlatı",legendNote:"Sözlü gelenek. Tarih kaydı değil; kulaktan kulağa gelen anlatıdır.",dialect:"Eskişehir Ağzı",dialectNote:"Yöresel söz varlığı; standart Türkçe karşılığıyla birlikte öğrenilir.",tasks:"Görevler",points:"Puan",stops:"Durak",photos:"Fotoğraf",share:"Paylaş",emptyPass:"İlk damga Otogar'da seni bekliyor.",gRiddle:"Bilmece",gTruth:"Gerçek mi?",gIdiom:"Eskişehir Ağzı",yourName:"Adın",save:"Kaydet",lang:"Dil / Language",bigText:"Büyük yazı",sim:"Konum simülasyonu (demo)",install:"Ana ekrana ekle",add:"Ekle",iosHint:"iPhone'da: Paylaş → \"Ana Ekrana Ekle\".",reset:"İlerlemeyi sıfırla",about:"Özel Atayurt Okulları · TÜBİTAK 2204-B · 2026 Eskişehir Yılı",developer:"Geliştirici: Asım Akçay",mayorRole:"Eskişehir Büyükşehir Belediye Başkanı",mayorNote:"2026 Eskişehir Yılı kimliğiyle şehrin kültür ve turizm hattı OtobEs26 bu uygulamada tanıtılır. Önceki başkan Yılmaz Büyükerşen (1999–2024), balmumu müzesinin kurucusudur.",gpsDetail:"Konum durumu",gpsSimHint:"Simülasyon açık — gerçek GPS kapalı",gpsNoFix:"Konum alınamadı",gpsAccWarn:"GPS doğruluğu düşük (±%d m) — görev açılışı yaklaşıktır",skip:"Atla",
+  tr:{explore:"Keşfet",passport:"Pasaport",bus:"Otobüs",me:"Ben",roadGame:"Yol Oyunu",busMode:"Otobüs Modu",back:"Geri",open:"Aç",nextStop:"Sıradaki durak",fAll:"Tümü",fTodo:"Kalan",fDone:"Tamamlanan",fFav:"Favoriler",fact:"Bilgi",fun:"Biliyor muydun?",legend:"Efsane / anlatı",legendNote:"Sözlü gelenek. Tarih kaydı değil; kulaktan kulağa gelen anlatıdır.",dialect:"Eskişehir Ağzı",dialectNote:"Yöresel söz varlığı; standart Türkçe karşılığıyla birlikte öğrenilir.",tasks:"Görevler",points:"Puan",stops:"Durak",photos:"Fotoğraf",share:"Paylaş",emptyPass:"İlk damga Otogar'da seni bekliyor.",gRiddle:"Bilmece",gTruth:"Gerçek mi?",gIdiom:"Eskişehir Ağzı",yourName:"Adın",save:"Kaydet",lang:"Dil / Language",bigText:"Büyük yazı",sim:"Gezi Simülasyonu",install:"Ana ekrana ekle",add:"Ekle",iosHint:"iPhone'da: Paylaş → \"Ana Ekrana Ekle\".",reset:"İlerlemeyi sıfırla",about:"Özel Atayurt Okulları · TÜBİTAK 2204-B · 2026 Eskişehir Yılı",developer:"Geliştirici: Asım Akçay",mayorRole:"Eskişehir Büyükşehir Belediye Başkanı",mayorNote:"2026 Eskişehir Yılı kimliğiyle şehrin kültür ve turizm hattı OtobEs26 bu uygulamada tanıtılır. Önceki başkan Yılmaz Büyükerşen (1999–2024), balmumu müzesinin kurucusudur.",gpsDetail:"Konum durumu",gpsSimHint:"Simülasyon açık — gerçek GPS kapalı",gpsNoFix:"Konum alınamadı",gpsAccWarn:"GPS doğruluğu düşük (±%d m) — görev açılışı yaklaşıktır",skip:"Atla",
     gpsOn:"GPS açık",gpsOff:"GPS kapalı",gpsSim:"Simülasyon",gpsWait:"Konum bekleniyor…",gpsDenied:"Konum izni yok",
     near:"yakınındasın · görevler açık",away:"uzaktasın",walk:"~%d dk yürüyüş",openTasks:"görevler açık",lockedTasks:"500 m içine gir",otobes:"OtobEs26 durağı",
     tPlace:"Yeri çek",tSelfie:"Yerle selfie",tOpen:"Görev açık",tDone:"Tamam",tLock:"Kilitli",tFirst:"Önce ilk görevi tamamla",
-    startTask:"Görevi başlat",allDone:"Bu durak tamamlandı",teleport:"Buraya ışınlan (demo)",directions:"Yol tarifi",
+    startTask:"Görevi başlat",allDone:"Bu durak tamamlandı",teleport:"Bu durağı konum olarak seç",directions:"Yol tarifi",
     reward:"Damga kazandın!",taskDone:"Görev tamam!",stampNeed:"Damga için yer fotoğrafı + selfie gerekir.",storageFull:"Depolama dolu — bazı veriler kaydedilemedi.",bonus:"+5 durak bonusu",cont:"Devam",pts:"puan",
     camFail:"Kamera açılamadı. Bu uygulamayı HTTPS adresinden açın (belediye sitesi veya güvenli sunucu). file:// ile çalışmaz. Ya da galeriden seç.",gallery:"Galeriden seç",cancel:"Vazgeç",
     photoLimit:"Fotoğraf sınırına ulaşıldı (30). Görev sayıldı ama fotoğraf saklanmadı.",
@@ -775,11 +830,11 @@ const I18N = {
     b_ilk:"İlk damga",b_gezgin:"Gezgin",b_yari:"Hattın yarısı",b_usta:"Usta",b_ask:"Şehir aşkı",b_yolcu:"Yolcu",b_agiz:"Ağız dostu",
     foodTip:"Yakında ye",lookTip:"Ne tarafa bak",nextAlong:"Sıradaki",stopLabel:"Durak",emptyFav:"Bir durakta ★'a dokun, burada birikir.",emptyAll:"Bütün duraklar tamam — hattı bitirdin!",offlineReady:"Çevrimdışı hazır",offlineNow:"Çevrimdışı",onlineNow:"Çevrimiçi",installDone:"Uygulama yüklü ✓",updateReady:"Güncelleme hazır — yenile",sourceLine:"Kaynak: Eskişehir Büyükşehir Belediyesi, müze kayıtları. Koordinatlar yaklaşıktır."
   },
-  en:{explore:"Explore",passport:"Passport",bus:"Bus",me:"Me",roadGame:"Road Game",busMode:"Bus Mode",back:"Back",open:"Open",nextStop:"Next stop",fAll:"All",fTodo:"Remaining",fDone:"Completed",fFav:"Favourites",fact:"About",fun:"Did you know?",legend:"Legend / oral tale",legendNote:"Oral tradition — not a historical record.",dialect:"Eskişehir Dialect",dialectNote:"Regional vocabulary — learn it together with the standard Turkish meaning.",tasks:"Tasks",points:"Points",stops:"Stops",photos:"Photos",share:"Share",emptyPass:"Your first stamp is waiting at the Bus Terminal.",gRiddle:"Riddle",gTruth:"True or not?",gIdiom:"Eskişehir Dialect",yourName:"Your name",save:"Save",lang:"Dil / Language",bigText:"Large text",sim:"Location simulation (demo)",install:"Add to home screen",add:"Add",iosHint:"On iPhone: Share → \"Add to Home Screen\".",reset:"Reset progress",about:"Özel Atayurt Schools · TÜBİTAK 2204-B · Eskişehir Year 2026",developer:"Developer: Asım Akçay",mayorRole:"Mayor of Eskişehir Metropolitan Municipality",mayorNote:"Under the Eskişehir Year 2026 identity, the city's culture and tourism loop OtobEs26 is featured in this app. Former mayor Yılmaz Büyükerşen (1999–2024) founded the wax museum.",gpsDetail:"Location status",gpsSimHint:"Simulation on — real GPS off",gpsNoFix:"No location fix yet",gpsAccWarn:"Low GPS accuracy (±%d m) — unlocks are approximate",skip:"Skip",
+  en:{explore:"Explore",passport:"Passport",bus:"Bus",me:"Me",roadGame:"Road Game",busMode:"Bus Mode",back:"Back",open:"Open",nextStop:"Next stop",fAll:"All",fTodo:"Remaining",fDone:"Completed",fFav:"Favourites",fact:"About",fun:"Did you know?",legend:"Legend / oral tale",legendNote:"Oral tradition — not a historical record.",dialect:"Eskişehir Dialect",dialectNote:"Regional vocabulary — learn it together with the standard Turkish meaning.",tasks:"Tasks",points:"Points",stops:"Stops",photos:"Photos",share:"Share",emptyPass:"Your first stamp is waiting at the Bus Terminal.",gRiddle:"Riddle",gTruth:"True or not?",gIdiom:"Eskişehir Dialect",yourName:"Your name",save:"Save",lang:"Dil / Language",bigText:"Large text",sim:"Tour simulation",install:"Add to home screen",add:"Add",iosHint:"On iPhone: Share → \"Add to Home Screen\".",reset:"Reset progress",about:"Özel Atayurt Schools · TÜBİTAK 2204-B · Eskişehir Year 2026",developer:"Developer: Asım Akçay",mayorRole:"Mayor of Eskişehir Metropolitan Municipality",mayorNote:"Under the Eskişehir Year 2026 identity, the city's culture and tourism loop OtobEs26 is featured in this app. Former mayor Yılmaz Büyükerşen (1999–2024) founded the wax museum.",gpsDetail:"Location status",gpsSimHint:"Simulation on — real GPS off",gpsNoFix:"No location fix yet",gpsAccWarn:"Low GPS accuracy (±%d m) — unlocks are approximate",skip:"Skip",
     gpsOn:"GPS on",gpsOff:"GPS off",gpsSim:"Simulation",gpsWait:"Waiting for location…",gpsDenied:"Location denied",
     near:"you're nearby · tasks open",away:"away",walk:"~%d min walk",openTasks:"tasks open",lockedTasks:"get within 500 m",otobes:"OtobEs26 stop",
     tPlace:"Photograph the place",tSelfie:"Selfie with the place",tOpen:"Task open",tDone:"Done",tLock:"Locked",tFirst:"Finish the first task first",
-    startTask:"Start task",allDone:"Stop completed",teleport:"Teleport here (demo)",directions:"Directions",
+    startTask:"Start task",allDone:"Stop completed",teleport:"Set this stop as location",directions:"Directions",
     reward:"Stamp earned!",taskDone:"Task done!",stampNeed:"Stamp needs place photo + selfie.",storageFull:"Storage full — some data could not be saved.",bonus:"+5 stop bonus",cont:"Continue",pts:"points",
     camFail:"Camera blocked on file://. Open this app from an HTTPS address (municipality site or secure server). Or pick from gallery.",gallery:"Pick from gallery",cancel:"Cancel",
     photoLimit:"Photo limit reached (30). Task counted but photo not stored.",
@@ -800,11 +855,11 @@ const I18N = {
     foodTip:"Eat nearby",lookTip:"What to look at",nextAlong:"Next",stopLabel:"Stop",emptyFav:"Tap ★ on a stop to save it here.",emptyAll:"All stops done — well travelled!",offlineReady:"Ready offline",offlineNow:"Offline",onlineNow:"Online",installDone:"App installed ✓",updateReady:"Update ready — refresh",sourceLine:"Source: Eskişehir Metropolitan Municipality, museum records. Coordinates approximate."
   },
   de:{
-    explore:"Entdecken",passport:"Pass",bus:"Bus",me:"Ich",roadGame:"Straßen-Spiel",busMode:"Bus-Modus",back:"Zurück",open:"Öffnen",nextStop:"Nächster Halt",fAll:"Alle",fTodo:"Offen",fDone:"Erledigt",fFav:"Favoriten",fact:"Info",fun:"Schon gewusst?",legend:"Legende / Erzählung",legendNote:"Mündliche Überlieferung — kein historischer Beleg.",dialect:"Eskişehir-Dialekt",dialectNote:"Regionales Wortgut — zusammen mit der Standardbedeutung lernen.",tasks:"Aufgaben",points:"Punkte",stops:"Halt",photos:"Foto",share:"Teilen",emptyPass:"Dein erster Stempel wartet am Busbahnhof.",gRiddle:"Rätsel",gTruth:"Wahr oder nicht?",gIdiom:"Eskişehir-Dialekt",yourName:"Dein Name",save:"Speichern",lang:"Dil / Language / Sprache",bigText:"Große Schrift",sim:"Standort-Simulation (Demo)",install:"Zum Startbildschirm",add:"Hinzufügen",iosHint:"Auf dem iPhone: Teilen → \"Zum Home-Bildschirm\".",reset:"Fortschritt zurücksetzen",about:"Özel Atayurt Schulen · TÜBİTAK 2204-B · Eskişehir-Jahr 2026",developer:"Entwickler: Asım Akçay",mayorRole:"Oberbürgermeister von Eskişehir",mayorNote:"Unter der Identität Eskişehir-Jahr 2026 stellt diese App die Kultur- und Tourismuslinie OtobEs26 vor. Der frühere Bürgermeister Yılmaz Büyükerşen (1999–2024) gründete das Wachsmuseum.",gpsDetail:"Standortstatus",gpsSimHint:"Simulation an — echtes GPS aus",gpsNoFix:"Kein Standort",gpsAccWarn:"GPS-Genauigkeit niedrig (±%d m) — Freischaltung ungefähr",skip:"Überspringen",
+    explore:"Entdecken",passport:"Pass",bus:"Bus",me:"Ich",roadGame:"Straßen-Spiel",busMode:"Bus-Modus",back:"Zurück",open:"Öffnen",nextStop:"Nächster Halt",fAll:"Alle",fTodo:"Offen",fDone:"Erledigt",fFav:"Favoriten",fact:"Info",fun:"Schon gewusst?",legend:"Legende / Erzählung",legendNote:"Mündliche Überlieferung — kein historischer Beleg.",dialect:"Eskişehir-Dialekt",dialectNote:"Regionales Wortgut — zusammen mit der Standardbedeutung lernen.",tasks:"Aufgaben",points:"Punkte",stops:"Halt",photos:"Foto",share:"Teilen",emptyPass:"Dein erster Stempel wartet am Busbahnhof.",gRiddle:"Rätsel",gTruth:"Wahr oder nicht?",gIdiom:"Eskişehir-Dialekt",yourName:"Dein Name",save:"Speichern",lang:"Dil / Language / Sprache",bigText:"Große Schrift",sim:"Tour-Simulation",install:"Zum Startbildschirm",add:"Hinzufügen",iosHint:"Auf dem iPhone: Teilen → \"Zum Home-Bildschirm\".",reset:"Fortschritt zurücksetzen",about:"Özel Atayurt Schulen · TÜBİTAK 2204-B · Eskişehir-Jahr 2026",developer:"Entwickler: Asım Akçay",mayorRole:"Oberbürgermeister von Eskişehir",mayorNote:"Unter der Identität Eskişehir-Jahr 2026 stellt diese App die Kultur- und Tourismuslinie OtobEs26 vor. Der frühere Bürgermeister Yılmaz Büyükerşen (1999–2024) gründete das Wachsmuseum.",gpsDetail:"Standortstatus",gpsSimHint:"Simulation an — echtes GPS aus",gpsNoFix:"Kein Standort",gpsAccWarn:"GPS-Genauigkeit niedrig (±%d m) — Freischaltung ungefähr",skip:"Überspringen",
     gpsOn:"GPS an",gpsOff:"GPS aus",gpsSim:"Simulation",gpsWait:"Warte auf Standort…",gpsDenied:"Standort verweigert",
     near:"in der Nähe · Aufgaben offen",away:"entfernt",walk:"~%d Min. zu Fuß",openTasks:"Aufgaben offen",lockedTasks:"innerhalb 500 m kommen",otobes:"OtobEs26-Halt",
     tPlace:"Ort fotografieren",tSelfie:"Selfie mit dem Ort",tOpen:"Aufgabe offen",tDone:"Fertig",tLock:"Gesperrt",tFirst:"Zuerst erste Aufgabe erledigen",
-    startTask:"Aufgabe starten",allDone:"Halt abgeschlossen",teleport:"Hierher teleportieren (Demo)",directions:"Wegbeschreibung",
+    startTask:"Aufgabe starten",allDone:"Halt abgeschlossen",teleport:"Diese Haltestelle als Standort wählen",directions:"Wegbeschreibung",
     reward:"Stempel verdient!",taskDone:"Aufgabe erledigt!",stampNeed:"Stempel braucht Ort-Foto + Selfie.",storageFull:"Speicher voll — Daten konnten nicht gespeichert werden.",bonus:"+5 Halt-Bonus",cont:"Weiter",pts:"Punkte",
     camFail:"Kamera bei file:// blockiert. Öffne diese App über eine HTTPS-Adresse (Gemeinde-Website oder sicherer Server). Oder wähle aus der Galerie.",gallery:"Aus Galerie",cancel:"Abbrechen",
     photoLimit:"Fotolimit erreicht (30). Aufgabe gezählt, Foto nicht gespeichert.",
@@ -1494,7 +1549,7 @@ function renderMe(){
 $("nameSave").onclick=()=>{ S.name=$("nameIn").value.trim(); save(); toast(t("saved")); };
 $("langBtn").onclick=()=>{ S.lang=S.lang==="tr"?"en":S.lang==="en"?"de":"tr"; save(); applyLang(); renderMe(); };
 $("bigSw").onclick=()=>{ S.big=!S.big; save(); applyBig(); renderMe(); };
-$("simSw").onclick=()=>{ S.sim=!S.sim; save(); if(!S.sim){ pos=null; posAcc=null; nearId=null; } startGPS(); renderMe(); toast(S.sim?"Demo: Keşfet → durak → Işınlan":"GPS"); };
+$("simSw").onclick=()=>{ S.sim=!S.sim; save(); if(!S.sim){ pos=null; posAcc=null; nearId=null; } startGPS(); renderMe(); toast(S.sim?"Gezi Simülasyonu açık: durak kartından konum seçebilirsin":"GPS"); };
 $("notifySw").onclick=async()=>{
   if(!S.notify){
     const ok=await ensureNotifyPerm();
@@ -1579,178 +1634,8 @@ else {
   }
 }
 
-/* ═══════════════════════ CEBİMDEKİ ESKİŞEHİR+ ═══════════════════════ */
-(function(){
-  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-
-  /* ---- Hava durumu (Open-Meteo, anahtarsız) ---- */
-  const WX_URL="https://api.open-meteo.com/v1/forecast?latitude=39.7767&longitude=30.5206&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FIstanbul&forecast_days=4";
-  const WX_KEY="ceplus.wx";
-  const WMO={0:["☀️","Açık"],1:["🌤️","Az bulutlu"],2:["⛅","Parçalı bulutlu"],3:["☁️","Kapalı"],45:["🌫️","Sisli"],48:["🌫️","Kırağılı sis"],51:["🌦️","Hafif çisenti"],53:["🌦️","Çisenti"],55:["🌧️","Yoğun çisenti"],61:["🌦️","Hafif yağmur"],63:["🌧️","Yağmur"],65:["🌧️","Kuvvetli yağmur"],66:["🌧️","Dondurucu yağmur"],67:["🌧️","Dondurucu yağmur"],71:["🌨️","Hafif kar"],73:["🌨️","Kar"],75:["❄️","Yoğun kar"],77:["🌨️","Kar taneleri"],80:["🌦️","Sağanak"],81:["🌧️","Sağanak"],82:["⛈️","Kuvvetli sağanak"],85:["🌨️","Kar sağanağı"],86:["❄️","Kuvvetli kar sağanağı"],95:["⛈️","Gök gürültülü fırtına"],96:["⛈️","Dolulu fırtına"],99:["⛈️","Dolulu fırtına"]};
-  const wmo=c=>WMO[c]||["🌡️","—"];
-  function wxTip(cur,d){
-    const c=cur.weather_code, t=cur.temperature_2m, rain=(d.precipitation_probability_max||[])[0]||0;
-    if([71,73,75,77,85,86].includes(c)) return "❄️ Kar var: Odunpazarı'nın tarihi evleri karda çok güzel ama kaldırım kaygan olabilir, sağlam ayakkabı giy.";
-    if([95,96,99].includes(c)) return "⛈️ Fırtına bekleniyor: Açık hava yerine müze ve kapalı mekânları tercih et.";
-    if([51,53,55,56,57,61,63,65,66,67,80,81,82].includes(c) || rain>=60) return "☔ Yağış ihtimali yüksek: Yanına şemsiye al; Odunpazarı Modern Müze ve cam müzeleri iyi bir seçenek.";
-    if(cur.wind_speed_10m>=30) return "💨 Rüzgâr sert: Porsuk kıyısında yürürken rüzgârlık almayı unutma.";
-    if(t<=3) return "🧥 Hava soğuk: Sıkı giyin, gezi arasında sıcak bir boza molası iyi gelir.";
-    if(t>=28) return "🥵 Hava sıcak: Şapka ve su al, gezini sabah ya da akşamüstü yap.";
-    if([0,1,2].includes(c)) return "🚶 Odunpazarı yürüyüşü ve Porsuk kıyısı için ideal bir hava!";
-    return "🧭 Gezmek için uygun: OtobEs26 duraklarını keşfetmeye başlayabilirsin.";
-  }
-  function renderWx(data,info){
-    const box=$("wxBox"); if(!box) return;
-    const cur=data.current, d=data.daily;
-    const [ic,txt]=wmo(cur.weather_code);
-    const days=(d.time||[]).map((iso,i)=>{
-      const dt=new Date(iso+"T12:00:00");
-      const name=i===0?"Bugün":dt.toLocaleDateString("tr-TR",{weekday:"short"});
-      const [di]=wmo(d.weather_code[i]);
-      return '<div class="wx-day"><span>'+esc(name)+'</span><span class="ic">'+di+'</span><b>'+Math.round(d.temperature_2m_max[i])+'°</b><span>'+Math.round(d.temperature_2m_min[i])+'°</span><span style="display:block">💧'+(d.precipitation_probability_max[i]??0)+'%</span></div>';
-    }).join("");
-    box.innerHTML='<div class="wx-top"><div><div class="wx-temp">'+Math.round(cur.temperature_2m)+'°C</div><div style="font-weight:800;margin-top:4px">'+esc(txt)+'</div><div class="small muted">Hissedilen '+Math.round(cur.apparent_temperature)+'°</div></div><div class="wx-ic" aria-hidden="true">'+ic+'</div></div>'
-      +'<div class="wx-meta"><span class="chip">💧 Nem %'+Math.round(cur.relative_humidity_2m)+'</span><span class="chip">💨 '+Math.round(cur.wind_speed_10m)+' km/sa</span><span class="chip">📍 Eskişehir</span></div>'
-      +'<div class="wx-tip">'+wxTip(cur,d)+'</div><div class="wx-days">'+days+'</div>'
-      +(info?'<p class="small muted" style="margin-top:8px">'+esc(info)+'</p>':'');
-  }
-  function wxFallback(msg){
-    let saved=null; try{ saved=JSON.parse(localStorage.getItem(WX_KEY)||"null"); }catch(e){}
-    if(saved && saved.current && saved.daily){
-      const when=new Date(saved._savedAt||Date.now()).toLocaleString("tr-TR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
-      renderWx(saved, "Çevrimdışı: son kaydedilen hava durumu ("+when+").");
-      return;
-    }
-    $("wxBox").innerHTML='<div class="wx-top"><div><b>Hava durumu şu an alınamıyor</b><p class="small muted" style="margin-top:4px">'+esc(msg||"İnternet bağlantısı yok.")+' Bağlantı gelince otomatik güncellenir.</p></div><div class="wx-ic">🌥️</div></div><div class="wx-tip">🧥 Aralık ayında Eskişehir genelde soğuk olur; kalın giyinmeyi ve şemsiye almayı unutma.</div>';
-  }
-  async function loadWx(){
-    if(!navigator.onLine){ wxFallback("Çevrimdışısın."); return; }
-    try{
-      const ctl=new AbortController(); const to=setTimeout(()=>ctl.abort(),9000);
-      const r=await fetch(WX_URL,{signal:ctl.signal,cache:"no-store"}); clearTimeout(to);
-      if(!r.ok) throw new Error("http "+r.status);
-      const data=await r.json();
-      if(!data.current||!data.daily) throw new Error("veri yok");
-      data._savedAt=Date.now();
-      try{ localStorage.setItem(WX_KEY,JSON.stringify(data)); }catch(e){}
-      renderWx(data,"");
-    }catch(e){ wxFallback("Bağlantı kurulamadı."); }
-  }
-  $("wxRefresh").onclick=()=>{ $("wxBox").innerHTML='<p class="muted small">Hava durumu yükleniyor…</p>'; loadWx(); };
-  window.addEventListener("online", loadWx);
-
-  /* ---- Haberler (gerçek, kaynak bağlantılı) ---- */
-  const NEWS=[
-    {cat:"etkinlik", cl:"etkinlik", title:"Eskişehir'de yılın son Arabasız Pazar'ı için geri sayım başladı", sum:"Büyükşehir Belediyesi'nin Arabasız Pazar uygulamasının 2026'daki son buluşması 27 Aralık Pazar 14.00–20.00 arasında yapılacak. Atatürk Bulvarı'nın 700 metrelik bölümü araç trafiğine kapatılacak.", date:"22 Aralık 2026", src:"Eskişehir Anadolu Gazetesi", url:"https://www.anadolugazetesi.com/eskisehir-de-yilin-son-arabasiz-pazar-i-icin-geri-sayim-basladi-300178.html"},
-    {cat:"etkinlik", cl:"etkinlik", title:"Odunpazarı'nda Festival ve Yeni Yıl Pazarı", sum:"2. Uluslararası Odunpazarı Lületaşı Festivali ve Yeni Yıl Pazarı, 25–31 Aralık'ta Hicri Sezen Meydanı'nda düzenlenecek. Programda lületaşı atölyeleri, konserler ve buz pateni var.", date:"17 Aralık 2026", src:"Milli İrade", url:"https://www.milliirade.com/odunpazarinda-festival-ve-yeni-yil-pazari"},
-    {cat:"kultur", cl:"kultur", title:"2026 Eskişehir Yılı'nda kültür ve sanatla dolu bir yıl", sum:"Büyükşehir Belediyesi Senfoni Orkestrası yıl boyunca 43 konserle 42 bin 577 dinleyiciye ulaştı. Gürer Aykal Orkestra Şefliği Yarışması ve festivallerle sanat şehrin dört bir yanına taşındı.", date:"18 Aralık 2026", src:"İHA", url:"https://www.iha.com.tr/eskisehir-haberleri/2026-eskisehir-yilinda-kultur-ve-sanatla-dolu-bir-yil-1000015090"},
-    {cat:"ulasim", cl:"ulasim", title:"Eskişehir'e yeni tramvay müjdesi: İhale tarihi belli oldu!", sum:"Büyükşehir Belediye Meclisi'nin Aralık toplantısında Başkan Ayşe Ünlüce, 8 yeni tramvay alımı için 31 Aralık'ta ihaleye çıkılacağını açıkladı.", date:"14 Aralık 2026", src:"Sonhaber", url:"https://www.sonhaber.com.tr/eskisehire-yeni-tramvay-mujdesi-ihale-tarihi-belli-oldu"},
-    {cat:"kultur", cl:"kultur", title:"Eskişehir'de Aralık Ayı Konser Takvimi Açıklandı", sum:"Aralık 2026 konser takviminde Redd, No.1, Murda, Emir Can İğrek, Fazıl Say ve Can Bonomo gibi sanatçılar Eskişehir'de sahne alacak.", date:"4 Aralık 2026", src:"Milli İrade", url:"https://www.milliirade.com/eskisehirde-aralik-ayi-konser-takvimi"},
-    {cat:"sehir", cl:"sehir", title:"Eskişehir Büyükşehir Belediyesinden 2026'da sosyal belediyecilik seferberliği", sum:"Eğitimden sağlığa, istihdamdan sosyal yardımlara, danışmanlık hizmetlerinden kültür ve sanat etkinliklerine uzanan çalışmalarla binlerce vatandaşa ulaşıldı.", date:"21 Aralık 2026", src:"İHA", url:"https://www.iha.com.tr/eskisehir-haberleri/eskisehir-buyuksehir-belediyesinden-2026da-sosyal-belediyecilik-seferberligi-1000017025"}
-  ];
-  const NEWS_CATS=[["all","Tümü"],["kultur","Kültür & Sanat"],["ulasim","Ulaşım"],["sehir","Şehir"],["etkinlik","Etkinlik"]];
-  const CAT_LABEL={kultur:"Kültür & Sanat",ulasim:"Ulaşım",sehir:"Şehir",etkinlik:"Etkinlik"};
-  let newsCat="all";
-  function renderNews(){
-    $("newsCats").innerHTML=NEWS_CATS.map(([k,l])=>'<button data-nc="'+k+'" aria-pressed="'+(newsCat===k)+'">'+l+'</button>').join("");
-    $("newsCats").querySelectorAll("button").forEach(b=>b.onclick=()=>{ newsCat=b.dataset.nc; renderNews(); });
-    const list=NEWS.filter(n=>newsCat==="all"||n.cat===newsCat);
-    $("newsList").innerHTML=list.map(n=>'<a class="news" href="'+n.url+'" target="_blank" rel="noopener noreferrer"><span class="cat '+n.cl+'">'+CAT_LABEL[n.cat]+'</span><h3>'+esc(n.title)+'</h3><p>'+esc(n.sum)+'</p><div class="meta"><span>'+esc(n.src)+'</span><span>'+esc(n.date)+' ↗</span></div></a>').join("");
-  }
-
-  /* ---- Nerede Ne Yenir? ---- */
-  const PLACES=[
-    {id:"papagan", ic:"🥟", name:"Papağan Çiğbörek", cat:"ciborek", area:"Köprübaşı", desc:"1975'ten beri hizmet veren, çibörek denince Eskişehir'de ilk akla gelen adreslerden. İnce açılmış mayasız hamur, kıymalı iç harç.", addr:"Arifiye Mah. Köprübaşı Cad. Yalbı Sok. No:5", partner:true, deal:"Çibörek yanında çay ikramı ☕", code:"CEPLUS-PAPAGAN"},
-    {id:"kirim", ic:"🥟", name:"Kırım Tatar Kültür Çibörek Evi", cat:"ciborek", area:"Odunpazarı", desc:"Odunpazarı'nın tarihi atmosferinde geleneksel çibörek; yanında samsa tatlısı ve Kırım içecekleri.", addr:"Paşa Mah. Şeyh Şemsettin Sok. No:11"},
-    {id:"ciborekevi", ic:"🥟", name:"Eskişehir Çibörek Evi", cat:"ciborek", area:"Köprübaşı", desc:"2001'den beri yöresel lezzetler; kıymalının yanında peynirli ve patatesli çibörek, sorpa çorbası.", addr:"Akarbaşı Mah. Atatürk Blv. No:97"},
-    {id:"koftes", ic:"🥙", name:"Köfte's Balaban", cat:"balaban", area:"Odunpazarı", desc:"Odunpazarı müzeler bölgesinin girişinde balaban köfte ve balaban kebap. Haftanın 7 günü açık.", addr:"Akcami Mah. Atatürk Blv. No:9", partner:true, deal:"Cebimdeki Eskişehir+ kullanıcılarına %10 indirim", code:"CEPLUS-BALABAN10"},
-    {id:"abdusselam", ic:"🥙", name:"Abdüsselam Balaban Kebap Salonu", cat:"balaban", area:"Köprübaşı", desc:"Eskişehir'in bilinen balaban kebap salonlarından biri.", addr:"Özger Sk. No:12"},
-    {id:"taninmis", ic:"🍮", name:"Tanınmış Helvacı (1875)", cat:"tatli", area:"Köprübaşı", desc:"1875'ten beri helva üreten köklü işletme; Eskişehir'in meşhur met helvası için bilinen adres. Kapısında sık sık sıra olur.", addr:"Deliklitaş Mah. Değirmen Sk. No:34/B", partner:true, deal:"Met helvası alışverişinde haşhaşlı çörek ikramı", code:"CEPLUS-METHELVA"},
-    {id:"karakedi", ic:"🥛", name:"Karakedi Bozacısı", cat:"tatli", area:"Köprübaşı", desc:"1925'ten beri süregelen aile geleneğiyle üretilen Eskişehir bozası; kış aylarının simge lezzeti.", addr:"Köprübaşı, Eskişehir", partner:true, deal:"Boza yanında leblebi ikramı", code:"CEPLUS-BOZA"},
-    {id:"yosun", ic:"☕", name:"Yosun Cafe · Haller Gençlik Merkezi", cat:"kafe", area:"Haller", desc:"Haller Gençlik Merkezi içinde butik kafe: kahvaltı, el açması gözleme, katkısız tatlılar ve çay-kahve.", addr:"Haller Gençlik Merkezi"},
-    {id:"piraye", ic:"☕", name:"Piraye Kültür Sanat Kafe", cat:"kafe", area:"Adalar", desc:"Adalar bölgesinde kültür-sanat kafesi.", addr:"İstiklal, Yalaman Sok. No:35"},
-    {id:"paris", ic:"☕", name:"Cafe De Paris", cat:"kafe", area:"Adalar", desc:"Porsuk kıyısında, Adalar'da kafe.", addr:"Porsuk Blv. No:10, İstiklal"}
-  ];
-  const FOOD_CATS=[["all","Tümü"],["ciborek","Çibörek"],["balaban","Balaban & Kebap"],["tatli","Tatlı & Helva"],["kafe","Kafe & Kahve"]];
-  const AREAS=[["all","Tüm semtler"],["Odunpazarı","Odunpazarı"],["Adalar","Adalar"],["Haller","Haller"],["Köprübaşı","Köprübaşı"]];
-  let foodCat="all", foodArea="all";
-  function placeCard(p){
-    return '<div class="place'+(p.partner?" partner":"")+'">'
-      +'<div class="place-head"><div class="place-ic" aria-hidden="true">'+p.ic+'</div><div style="flex:1;min-width:0"><h3>'+esc(p.name)+'</h3>'
-      +'<div class="tags">'+(p.partner?'<span class="partner-badge">🤝 İş Birliği · Prototip</span>':'')+'<span class="chip">'+esc(FOOD_CATS.find(c=>c[0]===p.cat)[1])+'</span><span class="chip">📍 '+esc(p.area)+'</span></div></div></div>'
-      +'<p class="desc">'+esc(p.desc)+'</p><p class="small dim" style="margin-top:4px">'+esc(p.addr)+'</p>'
-      +(p.partner?'<div class="deal">🎁 '+esc(p.deal)+'</div><button class="btn sm" style="margin-top:10px;width:100%" data-qr="'+p.id+'">▣ QR / İndirim Kodu Göster</button>':'')
-      +'<a class="btn ghost sm" style="margin-top:8px;width:100%;display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.name+" Eskişehir")+'">🗺️ Haritada aç</a>'
-      +'</div>';
-  }
-  function renderFood(){
-    $("foodCats").innerHTML=FOOD_CATS.map(([k,l])=>'<button data-fc="'+k+'" aria-pressed="'+(foodCat===k)+'">'+l+'</button>').join("");
-    $("foodAreas").innerHTML=AREAS.map(([k,l])=>'<button data-fa="'+k+'" aria-pressed="'+(foodArea===k)+'">'+l+'</button>').join("");
-    $("foodCats").querySelectorAll("button").forEach(b=>b.onclick=()=>{ foodCat=b.dataset.fc; renderFood(); });
-    $("foodAreas").querySelectorAll("button").forEach(b=>b.onclick=()=>{ foodArea=b.dataset.fa; renderFood(); });
-    const list=PLACES.filter(p=>(foodCat==="all"||p.cat===foodCat)&&(foodArea==="all"||p.area===foodArea))
-      .sort((a,b)=>(b.partner?1:0)-(a.partner?1:0));
-    $("placeList").innerHTML=list.length?list.map(placeCard).join(""):'<div class="empty"><span>🍽️</span><p>Bu filtrede mekân yok.</p></div>';
-    bindQr($("placeList"));
-  }
-  function renderFeat(){
-    $("featPlaces").innerHTML=PLACES.filter(p=>p.partner).map(placeCard).join("");
-    bindQr($("featPlaces"));
-  }
-  function bindQr(root){ root.querySelectorAll("[data-qr]").forEach(b=>b.onclick=()=>showQr(b.dataset.qr)); }
-
-  /* ---- Dekoratif prototip QR (gerçek kod değildir) ---- */
-  function qrSvg(seed){
-    const N=25; let h=2166136261;
-    for(const ch of seed){ h^=ch.charCodeAt(0); h=Math.imul(h,16777619)>>>0; }
-    const rnd=()=>{ h^=h<<13; h>>>=0; h^=h>>>17; h^=h<<5; h>>>=0; return h/4294967296; };
-    const inFinder=(x,y)=>(x<8&&y<8)||(x>=N-8&&y<8)||(x<8&&y>=N-8);
-    let cells="";
-    for(let y=0;y<N;y++) for(let x=0;x<N;x++){ if(!inFinder(x,y) && rnd()>0.52) cells+='<rect x="'+x+'" y="'+y+'" width="1" height="1"/>'; }
-    const finder=(x,y)=>'<rect x="'+x+'" y="'+y+'" width="7" height="7"/><rect x="'+(x+1)+'" y="'+(y+1)+'" width="5" height="5" fill="#fff"/><rect x="'+(x+2)+'" y="'+(y+2)+'" width="3" height="3"/>';
-    return '<svg viewBox="0 0 '+N+' '+N+'" shape-rendering="crispEdges" role="img" aria-label="Prototip QR görseli" fill="#121212">'+cells+finder(0,0)+finder(N-7,0)+finder(0,N-7)+'</svg>';
-  }
-  function showQr(id){
-    const p=PLACES.find(x=>x.id===id); if(!p) return;
-    modal('<span class="partner-badge">🤝 İş Birliği · Prototip</span><h2 style="margin-top:10px">'+esc(p.name)+'</h2><p class="muted" style="margin-top:4px">🎁 '+esc(p.deal)+'</p><div class="qr-wrap">'+qrSvg(p.code)+'</div><div class="code">'+esc(p.code)+'</div><p class="small muted" style="margin-top:10px">Kasada bu kodu veya QR görselini göster.</p><p class="proto-note">Prototip demo — iş birliği örneği. QR görseli temsilidir, gerçek bir indirim sağlamaz.</p><button class="btn ghost" style="margin-top:12px" id="qrClose">Kapat</button>');
-    $("qrClose").onclick=closeModal;
-  }
-
-  /* ---- Navigasyon ---- */
-  document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go));
-  const NAV_LABELS={
-    tr:{city:"Ana Sayfa",explore:"Duraklar",food:"Ne Yenir",bus:"Yol Oyunu",passport:"Pasaport"},
-    en:{city:"Home",explore:"Stops",food:"Food",bus:"Road Game",passport:"Passport"},
-    de:{city:"Start",explore:"Haltestellen",food:"Essen",bus:"Wegspiel",passport:"Pass"}
-  };
-  function labelNav(){
-    const L=NAV_LABELS[S.lang]||NAV_LABELS.tr;
-    document.querySelectorAll("nav button").forEach(b=>{ const s=b.querySelector("span:last-child"); if(s&&L[b.dataset.nav]) s.textContent=L[b.dataset.nav]; });
-    const ex=$("h-explore"); if(ex) ex.textContent=L.explore;
-  }
-  const _show=show;
-  show=function(id){
-    _show(id);
-    if(id==="city"){ renderNews(); renderFeat(); if(!$("wxBox").dataset.loaded){ $("wxBox").dataset.loaded="1"; loadWx(); } }
-    if(id==="food") renderFood();
-    if(id==="city"||id==="food"){ if(S.lastTab!==id){ S.lastTab=id; save(); } }
-    labelNav();
-  };
-  const _applyLang=applyLang;
-  applyLang=function(){ _applyLang(); labelNav(); };
-  const _finishOb=finishOb;
-  finishOb=function(){ _finishOb(); show("city"); };
-
-  labelNav();
-  document.title="Cebimdeki Eskişehir+";
-  if(S.onboarded){
-    const tab=S.lastTab||"city";
-    if(tab==="city"||tab==="food") show(tab);
-    else if(!S.plusSeen) show("city");
-  }
-  if(!S.plusSeen){ S.plusSeen=true; save(); }
-})();
-
 </script>
+<script src="./assets/qrcode.js"></script>
+<script src="./assets/v2.js"></script>
 </body>
 </html>

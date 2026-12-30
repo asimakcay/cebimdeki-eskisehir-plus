@@ -1,4 +1,4 @@
-const CACHE = "cebimdeki-eskplus-v1";
+const CACHE = "cebimdeki-eskplus-v2";
 const ASSETS = [
   "./",
   "./index.html",
@@ -6,7 +6,38 @@ const ASSETS = [
   "./sw.js",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
-  "./assets/eskisehir-yili-2026.png"
+  "./assets/eskisehir-yili-2026.png",
+  "./assets/v2.css",
+  "./assets/v2.js",
+  "./assets/qrcode.js",
+  "./assets/fonts/fonts.css",
+  "./assets/fonts/fraunces-latin-1.woff2",
+  "./assets/fonts/fraunces-latin-ext-0.woff2",
+  "./assets/fonts/manrope-latin-3.woff2",
+  "./assets/fonts/manrope-latin-ext-2.woff2",
+  "./assets/img/adalar.jpg",
+  "./assets/img/askadasi.jpg",
+  "./assets/img/devrim.jpg",
+  "./assets/img/estram.jpg",
+  "./assets/img/gar.jpg",
+  "./assets/img/gondol.jpg",
+  "./assets/img/haller.jpg",
+  "./assets/img/kanlikavak.jpg",
+  "./assets/img/kentpark.jpg",
+  "./assets/img/kentpark2.jpg",
+  "./assets/img/koprubasi.jpg",
+  "./assets/img/masal.jpg",
+  "./assets/img/odunpazari.jpg",
+  "./assets/img/odunpazari2.jpg",
+  "./assets/img/otogar.jpg",
+  "./assets/img/porsuk.jpg",
+  "./assets/img/porsuk2.jpg",
+  "./assets/img/resadiye.jpg",
+  "./assets/img/sazova.jpg",
+  "./assets/img/sazova2.jpg",
+  "./assets/img/simit.jpg",
+  "./assets/img/tram.jpg",
+  "./assets/img/wax.jpg"
 ];
 
 self.addEventListener("install", (e) => {
