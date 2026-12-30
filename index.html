@@ -32,6 +32,8 @@
 <!-- Inter optional (non-blocking); primary stack is system-ui for offline -->
 <noscript></noscript>
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="icon" href="./icons/icon-192.png" type="image/png">
+<meta name="description" content="Cebimdeki Eskişehir+: Bugün Eskişehir, OtobEs26 ile 15 durak, etkinlikler, nerede ne yenir, tramvay hatları ve nöbetçi eczane.">
 
 <!--
   README
@@ -450,18 +452,26 @@
   .proto-note{font-size:.72rem;color:var(--dim);text-align:center;margin-top:10px}
   .plus-foot{font-size:.72rem;color:var(--dim);text-align:center;margin:18px 0 6px}
 </style>
+<link rel="preload" href="./assets/fonts/manrope-latin-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./assets/fonts/fraunces-latin-1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./assets/fonts/fonts.css">
-<link rel="stylesheet" href="./assets/leaflet/leaflet.css">
+<link rel="stylesheet" href="./assets/leaflet/leaflet.css" media="print" onload="this.media='all';this.onload=null">
+<noscript><link rel="stylesheet" href="./assets/leaflet/leaflet.css"></noscript>
 <link rel="stylesheet" href="./assets/v2.css">
+<link rel="stylesheet" href="./assets/v5.css">
 
 </head>
 <body>
 
 <!-- ONBOARDING -->
+<script>
+/* v5: ilk açılışta tanıtım kartı, uygulama betikleri çalışmadan önce çizilir */
+(function(){try{var s=JSON.parse(localStorage.getItem("ceplus.v1")||"{}");if(!s.onboarded)document.documentElement.classList.add("v5-ob-early");}catch(e){}})();
+</script>
 <div class="overlay" id="ob" role="dialog" aria-modal="true" aria-labelledby="obTitle">
   <div class="modal" style="text-align:left">
-    <div id="obBody"></div>
-    <div class="ob-dots" id="obDots"></div>
+    <div id="obBody"><p class="v5-ob-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 18v3M16 18v3M8 7h8"/></svg></p><h2 id="obTitle">Cebimdeki Eskişehir'e hoş geldin</h2><p class="muted" style="margin-top:8px">OtobEs26 turistik otobüsüyle 15 durağı gez, her durakta bilgi öğren, görev yap, damga topla.</p><button class="btn ghost sm" style="margin-top:12px" id="obLang">English</button></div>
+    <div class="ob-dots" id="obDots"><i class="on"></i><i class=""></i><i class=""></i></div>
     <div class="row">
       <button class="btn ghost sm" id="obSkip" data-i18n="skip">Atla</button>
       <button class="btn teal" id="obNext" style="flex:1">Devam</button>
@@ -492,7 +502,7 @@
     </div>
   </div>
 
-  <div class="hero-card" style="background-image:url(assets/img/porsuk.jpg)">
+  <div class="hero-card" style="background-image:url(assets/img/porsuk.webp)">
     <span class="brand">Bugün Eskişehir</span>
     <div class="wx2" id="wxNow"><div class="d">Hava durumu yükleniyor…</div></div>
     <div class="tip2" id="wxTip"></div>
@@ -574,7 +584,7 @@
       <div class="title-with-logo">
         <h1 id="h-explore" data-i18n="explore">Keşfet</h1>
         <span class="title-logo" title="2026 Eskişehir Yılı" aria-hidden="true">
-          <img src="assets/eskisehir-yili-2026.png" alt="" decoding="async">
+          <img src="assets/eskisehir-yili-2026.webp" alt="" width="480" height="292" loading="lazy" decoding="async">
         </span>
       </div>
       <p id="themeVer" class="small" style="margin-top:4px;font-weight:800;color:#C41E3A">Tema v25 · kalıcılık</p>
@@ -693,7 +703,7 @@
   <button class="btn ghost" id="resetBtn" data-i18n="reset">İlerlemeyi sıfırla</button>
   <div class="card mayor-card">
     <div class="mayor-brand">
-      <img src="assets/eskisehir-yili-2026.png" alt="2026 Eskişehir Yılı" decoding="async">
+      <img src="assets/eskisehir-yili-2026.webp" alt="2026 Eskişehir Yılı" width="480" height="292" loading="lazy" decoding="async">
     </div>
     <p class="mayor-role" data-i18n="mayorRole">Eskişehir Büyükşehir Belediye Başkanı</p>
     <p class="mayor-name">Ayşe Ünlüce</p>
@@ -1586,7 +1596,7 @@ function renderOb(){
 }
 $("obNext").onclick=()=>{ if(obStep<2){ obStep++; renderOb(); } else finishOb(); };
 $("obSkip").onclick=finishOb;
-function finishOb(){ const n=$("obName"); if(n) S.name=n.value.trim(); S.onboarded=true; S.lastTab="city"; S.lastStopId=null; save(); $("ob").classList.remove("on"); startGPS(); show("city"); }
+function finishOb(){ document.documentElement.classList.remove("v5-ob-early"); const n=$("obName"); if(n) S.name=n.value.trim(); S.onboarded=true; S.lastTab="city"; S.lastStopId=null; save(); $("ob").classList.remove("on"); startGPS(); show("city"); }
 
 /* ═══════════════════════ PWA ═══════════════════════ */
 $("manifestLink").href="./manifest.json";
@@ -1636,9 +1646,10 @@ else {
 }
 
 </script>
-<script src="./assets/qrcode.js"></script>
-<script src="./assets/v2.js"></script>
-<script src="./assets/v3.js"></script>
-<script src="./assets/v4.js"></script>
+<script defer src="./assets/qrcode.js"></script>
+<script defer src="./assets/v2.js"></script>
+<script defer src="./assets/v3.js"></script>
+<script defer src="./assets/v4.js"></script>
+<script defer src="./assets/v5.js"></script>
 </body>
 </html>

@@ -249,7 +249,7 @@ const NEWS_IMG={kultur:"odunpazari",ulasim:"tram",sehir:"porsuk",etkinlik:"halle
 const TR_MON={Ocak:0,"Şubat":1,Mart:2,Nisan:3,"Mayıs":4,Haziran:5,Temmuz:6,"Ağustos":7,Eylül:8,Ekim:9,"Kasım":10,"Aralık":11};
 function newsTime(n){ const m=String(n.date||"").match(/(\d+)\s+(\S+)\s+(\d{4})/); return m? new Date(+m[3],TR_MON[m[2]]||0,+m[1]).getTime() : 0; }
 function newsCard(n){
-  return '<a class="ncard" href="'+n.url+'" target="_blank" rel="noopener"><span class="ncard-img" style="background-image:url(assets/img/'+(NEWS_IMG[n.cat]||"porsuk")+'.jpg)"><span class="cat2 '+n.cat+'">'+(C.CATNAME[n.cat]||n.cat)+'</span></span>'
+  return '<a class="ncard" href="'+n.url+'" target="_blank" rel="noopener"><span class="ncard-img" style="background-image:url(assets/img/'+(NEWS_IMG[n.cat]||"porsuk")+'.webp)"><span class="cat2 '+n.cat+'">'+(C.CATNAME[n.cat]||n.cat)+'</span></span>'
    +'<span class="ncard-b"><b>'+esc(n.title)+'</b><span class="ncard-s">'+esc(n.sum)+'</span><span class="ncard-m"><span>'+esc(n.src)+'</span><span>'+esc(n.date)+'</span></span></span></a>';
 }
 function evBadge(e){

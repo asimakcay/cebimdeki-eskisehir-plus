@@ -290,7 +290,7 @@ function refPoint(){ return pos || null; }
 function placeCard(p,from){
   const dl=distLabel(p,from);
   return '<article class="place2'+(p.partner?" partner":"")+'" data-pid="'+p.id+'">'
-   +'<div class="ph" style="background-image:url('+IMG+p.img+'.jpg)">'+(p.partner?'<span class="anl">'+ic("gift").replace('class="ic','style="width:13px;height:13px" class="ic')+' Anlaşmalı Mekân</span>':"")+(dl?'<span class="dist">'+dl+'</span>':"")+'</div>'
+   +'<div class="ph" style="background-image:url('+IMG+p.img+'.webp)">'+(p.partner?'<span class="anl">'+ic("gift").replace('class="ic','style="width:13px;height:13px" class="ic')+' Anlaşmalı Mekân</span>':"")+(dl?'<span class="dist">'+dl+'</span>':"")+'</div>'
    +'<div class="bd"><h3>'+esc(p.name)+'</h3><div class="sub">'+esc(CATL[p.cat])+' · '+esc(p.area)+(p.addr?" · "+esc(p.addr):"")+'</div>'
    +'<p class="desc">'+esc(p.desc)+'</p>'
    +(p.partner?'<div class="adv">'+ic("gift")+'<span><small style="display:block;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)">Cebimdeki Avantaj</small>'+esc(p.deal)+'</span></div>':"")
@@ -333,7 +333,7 @@ function renderEventToday(){
   bindGo(box);
 }
 function renderFeat(){
-  $("featPlaces").innerHTML=PLACES.filter(p=>p.partner).map(p=>'<button class="pcard" data-pid="'+p.id+'"><div class="ph" style="background-image:url('+IMG+p.img+'.jpg)"><span class="tag">Anlaşmalı Mekân</span></div><div class="bd"><h3>'+esc(p.name)+'</h3><p>'+esc(p.deal)+'</p></div></button>').join("");
+  $("featPlaces").innerHTML=PLACES.filter(p=>p.partner).map(p=>'<button class="pcard" data-pid="'+p.id+'"><div class="ph" style="background-image:url('+IMG+p.img+'.webp)"><span class="tag">Anlaşmalı Mekân</span></div><div class="bd"><h3>'+esc(p.name)+'</h3><p>'+esc(p.deal)+'</p></div></button>').join("");
   $("featPlaces").querySelectorAll("[data-pid]").forEach(b=>b.onclick=()=>{ foodFocus=b.dataset.pid; show("food"); });
 }
 function newsHtml(n){
@@ -342,7 +342,7 @@ function newsHtml(n){
 function renderHomeNews(){ const evs=eventNewsItems().slice(0,2).map(evNewsHtml); $("homeNews").innerHTML=evs.join("")+NEWS.slice(0,3).map(newsHtml).join(""); }
 const STOP_IMG={otogar:"otogar",kentpark:"kentpark",opera:"porsuk",adalar:"adalar",haller:"haller",vecihi:"kanlikavak",gar:"gar",devrim:"devrim",sazova:"sazova",aktif:"sazova2",ugur:"kentpark2",eti:"wax",odunpazari:"odunpazari2",akm:"resadiye",askadasi:"askadasi"};
 function renderHomeStops(){
-  $("homeStops").innerHTML=DATA.stops.map((s,i)=>'<button class="pcard" data-stop="'+s.id+'" style="width:190px"><div class="ph" style="height:120px;background-image:url('+IMG+(STOP_IMG[s.id]||"porsuk")+'.jpg)"><span class="tag">'+(i+1)+' / 15</span></div><div class="bd"><h3>'+esc(L(s).name)+'</h3><p>'+esc(L(s).tag)+'</p></div></button>').join("");
+  $("homeStops").innerHTML=DATA.stops.map((s,i)=>'<button class="pcard" data-stop="'+s.id+'" style="width:190px"><div class="ph" style="height:120px;background-image:url('+IMG+(STOP_IMG[s.id]||"porsuk")+'.webp)"><span class="tag">'+(i+1)+' / 15</span></div><div class="bd"><h3>'+esc(L(s).name)+'</h3><p>'+esc(L(s).tag)+'</p></div></button>').join("");
   $("homeStops").querySelectorAll("[data-stop]").forEach(b=>b.onclick=()=>{ const s=DATA.stops.find(x=>x.id===b.dataset.stop); if(s) openStop(s); });
 }
 
@@ -374,12 +374,12 @@ function renderStopNearby(s){
   if(!box){ box=document.createElement("div"); box.id="stopNearby"; $("stopSource").parentNode.insertBefore(box,$("stopSource")); }
   const near=PLACES.map(p=>({p,d:dist(s,p)})).sort((a,b)=>a.d-b.d).slice(0,4);
   box.innerHTML='<div class="sec2"><h2>Yakındaki lezzetler</h2><button data-go="food">Tümü</button></div>'
-   +near.map(({p,d})=>'<div class="near-row" data-pid="'+p.id+'" role="button" tabindex="0"><div class="th" style="background-image:url('+IMG+p.img+'.jpg)"></div><div><div class="nm">'+esc(p.name)+(p.partner?' <span class="anl-badge" style="font-size:.6rem">Anlaşmalı</span>':"")+'</div><div class="sm">'+esc(CATL[p.cat])+' · '+esc(p.area)+'</div></div><div class="dd">'+(d<1000?Math.round(d)+" m":(d/1000).toFixed(1)+" km")+'</div></div>').join("");
+   +near.map(({p,d})=>'<div class="near-row" data-pid="'+p.id+'" role="button" tabindex="0"><div class="th" style="background-image:url('+IMG+p.img+'.webp)"></div><div><div class="nm">'+esc(p.name)+(p.partner?' <span class="anl-badge" style="font-size:.6rem">Anlaşmalı</span>':"")+'</div><div class="sm">'+esc(CATL[p.cat])+' · '+esc(p.area)+'</div></div><div class="dd">'+(d<1000?Math.round(d)+" m":(d/1000).toFixed(1)+" km")+'</div></div>').join("");
   box.querySelectorAll(".near-row").forEach(r=>{ r.onclick=()=>{ foodFocus=r.dataset.pid; show("food"); }; });
   bindGo(box);
   // hero image
   const hero=$("stopHero");
-  if(!hero.querySelector("img")){ hero.style.backgroundImage="url("+IMG+(STOP_IMG[s.id]||"porsuk")+".jpg)"; }
+  if(!hero.querySelector("img")){ hero.style.backgroundImage="url("+IMG+(STOP_IMG[s.id]||"porsuk")+".webp)"; }
   else hero.style.backgroundImage="";
 }
 function decorateStops(){
@@ -391,7 +391,7 @@ function decorateStops(){
     const ph=S.photos[s.id+".place"];
     const num=el.querySelector(".num"); const lp=el.querySelector(".list-photo");
     const img=document.createElement("img"); img.className="thumb"; img.alt=""; img.loading="lazy";
-    img.src= ph || (IMG+(STOP_IMG[s.id]||"porsuk")+".jpg");
+    img.src= ph || (IMG+(STOP_IMG[s.id]||"porsuk")+".webp");
     if(lp) lp.replaceWith(img); else if(num){ num.before(img); } else el.prepend(img);
   });
 }
@@ -459,7 +459,7 @@ function renderGuide(){
    ["kentpark","Kentpark","Yapay plaj, gölet ve yürüyüş yolları"],
    ["askadasi","Aşk Adası","Porsuk üzerindeki ada"]
   ];
-  $("musList").innerHTML=mus.map(([id,n,s])=>'<button class="near-row" style="width:100%;text-align:left" data-stop="'+id+'"><div class="th" style="background-image:url('+IMG+(STOP_IMG[id]||"porsuk")+'.jpg)"></div><div><div class="nm">'+n+'</div><div class="sm">'+s+'</div></div><div class="dd">'+ic("arrow")+'</div></button>').join("");
+  $("musList").innerHTML=mus.map(([id,n,s])=>'<button class="near-row" style="width:100%;text-align:left" data-stop="'+id+'"><div class="th" style="background-image:url('+IMG+(STOP_IMG[id]||"porsuk")+'.webp)"></div><div><div class="nm">'+n+'</div><div class="sm">'+s+'</div></div><div class="dd">'+ic("arrow")+'</div></button>').join("");
   let cb=$("creditsBox");
   if(!cb){ cb=document.createElement("div"); cb.id="creditsBox"; $("musList").after(cb); }
   cb.innerHTML='<div class="sec2"><h2>Görsel kaynakları</h2></div><div class="card small muted" style="line-height:1.7">'+CREDITS.map(c=>esc(c)).join("<br>")+'</div>';
@@ -486,7 +486,7 @@ function renderRoutes(){
   $("modeTabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.dataset.mode===mode));
   const M=ROUTES[mode];
   const stopName=id=>{ const s=DATA.stops.find(x=>x.id===id); if(s) return L(s).name; const p=byId(id); return p?p.name:id; };
-  $("routeList").innerHTML='<p class="muted" style="margin-bottom:12px">'+esc(M.intro)+'</p>'+M.routes.map(r=>'<div class="route"><div class="ph" style="background-image:url('+IMG+r.img+'.jpg)"><h3>'+esc(r.name)+'</h3></div><div class="bd"><ol>'
+  $("routeList").innerHTML='<p class="muted" style="margin-bottom:12px">'+esc(M.intro)+'</p>'+M.routes.map(r=>'<div class="route"><div class="ph" style="background-image:url('+IMG+r.img+'.webp)"><h3>'+esc(r.name)+'</h3></div><div class="bd"><ol>'
     +r.stops.map(([id,n,d])=>'<li><div>'+esc(n||stopName(id))+(d?'<small>'+esc(d)+'</small>':"")+'</div></li>').join("")
     +'</ol><button class="btn teal sm" style="margin-top:10px" data-start="'+r.stops[0][0]+'">Rotaya başla</button></div></div>').join("");
   $("routeList").querySelectorAll("[data-start]").forEach(b=>b.onclick=()=>{ const id=b.dataset.start; const s=DATA.stops.find(x=>x.id===id); if(s) openStop(s); else if(byId(id)){ foodFocus=id; show("food"); } else show("explore"); });

@@ -1,0 +1,140 @@
+/* ═══════════════ Cebimdeki Eskişehir+ v5 — tasarım cilası ═══════════════ */
+:root{
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-move:cubic-bezier(.77,0,.175,1);
+  --dur-press:140ms;
+  --dur-state:180ms;
+  --dur-screen:240ms;
+  --shadow-card:0 1px 2px rgba(20,36,45,.05),0 6px 18px rgba(20,36,45,.05);
+  --r-card:18px;
+}
+html[data-theme="dark"]{--shadow-card:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.22)}
+
+/* Tipografi: eyebrow ve harf aralıklı büyük harf etiketler yerine sakin, cümle düzeninde etiketler */
+.v2-kicker{font-family:var(--sans);font-size:.86rem;font-weight:700;letter-spacing:.005em;text-transform:none;color:var(--kiremit-dark)}
+#s-city .v2-kicker{font-family:var(--serif);font-size:1rem;font-weight:600;color:var(--porsuk-dark);letter-spacing:0}
+.sx-group h3{font-size:.95rem;letter-spacing:.005em;text-transform:none;font-weight:800}
+.hit-type{letter-spacing:.005em;text-transform:none;font-size:.82rem}
+.cat2{letter-spacing:.005em;text-transform:none;font-size:.76rem;font-weight:700;padding:3px 9px;border-radius:7px}
+.datebox span{letter-spacing:.005em;text-transform:none;font-size:.76rem}
+.ph-dist{letter-spacing:.005em;text-transform:none;font-size:.86rem}
+.ph-hero .v2-kicker{color:#fff;opacity:.92}
+#stopLegendBox .small:first-child,#stopDialectBox .small:first-child,#stopFoodBox .small:first-child,#stopLookBox .small:first-child{letter-spacing:.005em!important;text-transform:none!important;font-size:.95rem}
+h1,h2,h3,.v2-greet{text-wrap:balance}
+.v2-greet{font-size:2.05rem;letter-spacing:-.02em}
+.sec2{margin:26px 2px 12px}
+.sec2 h2{font-size:1.3rem}
+
+/* Yüzeyler: daha sakin gölge, tutarlı köşe */
+.card,.pcard,.event-card,.evc,.ncard,.stop,.guide-tile,.quick2 button,.quick2 a,.home-sections,.metric div,.sx-row,.stamp{box-shadow:var(--shadow-card)}
+.card,.pcard,.event-card{border-radius:var(--r-card)}
+.hero-card{box-shadow:0 12px 28px rgba(20,36,45,.14)}
+.iconbtn{box-shadow:none;width:44px;height:44px}
+
+/* Eski şablondan kalan kırmızı parıltı: düz dolgu, gölgesiz */
+.btn.teal{background:var(--porsuk);box-shadow:none}
+html[data-theme="dark"] .btn.teal{background:var(--porsuk);color:#06202A}
+.btn.coral{box-shadow:none}
+.btn{box-shadow:none}
+
+/* Hava kartı: cam efekti yerine düz, okunaklı yüzeyler */
+.hero-card .brand{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(12,26,33,.55);border-color:rgba(255,255,255,.22);letter-spacing:.005em;text-transform:none;font-size:.84rem;font-weight:700;border-radius:8px}
+.wx-days2 div{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(10,22,29,.42);border-color:rgba(255,255,255,.14)}
+.wx2 .t{font-variant-numeric:tabular-nums}
+.hero .dist{backdrop-filter:none;-webkit-backdrop-filter:none}
+
+/* Hızlı erişim: dört ayrı yüzen kart yerine tek şerit */
+#s-city .quick2{gap:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow-card);overflow:hidden;margin-top:10px}
+#s-city .quick2 button,#s-city .quick2 a{background:transparent;border:0;border-radius:0;box-shadow:none;padding:14px 4px 12px;position:relative}
+#s-city .quick2 button+button::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:1px;background:var(--line)}
+#s-city .quick2 .qi{width:42px;height:42px;border-radius:50%}
+#s-city .quick2 button,#s-city .quick2 a{font-size:.78rem}
+.home-sections{box-shadow:none;background:var(--surface)}
+
+/* İç içe kart: ulaşım bilgisi kartın devamı, ayrı kutu değil */
+.tr-info{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 0 0;margin-top:12px}
+.tr-stopwrap>.tr-info{margin-top:0;border:1px solid var(--line);border-top:0;border-radius:0 0 var(--r-sm) var(--r-sm);background:var(--surface);padding:10px 12px 12px}
+.tr-detail{border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);padding:12px}
+.tr-dir{background:var(--surface2)}
+.tr-stopwrap>.tr-info .tr-dir,.tr-detail .tr-dir{background:var(--surface2)}
+.place2 .bd>.tr-info,.pcard .bd>.tr-info{margin-top:10px}
+html[data-contrast] .tr-info{border-top-width:2px}
+
+/* Durak bilgi kartları: tek yan şerit yerine tam, ince kenarlık ve hafif ton */
+.card-fun{background:var(--porsuk-soft);border-color:var(--line)}
+.card-legend{background:var(--gold-soft)}
+.card-dialect{background:var(--surface)}
+.card-food{background:var(--surface)}
+#s-stop .card-fun,#s-stop .card-legend,#s-stop .card-dialect,#s-stop .card-food,#s-stop .card-look{box-shadow:inset 4px 0 0 transparent, var(--shadow-card)}
+#s-stop .card-fun{box-shadow:var(--shadow-card);border-left:1px solid var(--line)}
+
+/* Pasaport: boş damgalar kesik daire yerine numaralı, sakin yuvalar */
+.stamp{border-style:solid}
+.stamp .v5-slot{font-family:var(--serif);font-size:1.35rem;color:var(--dim);font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+#stampEmpty{padding:18px 14px;margin-bottom:12px;border:1px dashed var(--line2);border-radius:var(--r-card);background:var(--surface)}
+#stampEmpty .v5-empty-ic{display:flex;justify-content:center;margin-bottom:6px;color:var(--porsuk-dark)}
+#stampEmpty .v5-empty-ic .ic{width:30px;height:30px}
+.empty span.v5-empty-ic{font-size:inherit}
+
+/* Boş durumlar */
+.empty{padding:28px 14px}
+.v5-empty{padding:22px 16px;text-align:center;color:var(--muted)}
+
+/* Tanıtım: emoji yerine çizgisel ikon */
+.v5-ob-ic{width:56px;height:56px;border-radius:18px;background:var(--porsuk-soft);color:var(--porsuk-dark);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.v5-ob-ic .ic{width:30px;height:30px}
+
+/* Alt menü: cam yerine daha opak yüzey */
+nav{background:var(--surface);box-shadow:0 8px 24px rgba(20,36,45,.12)}
+html[data-theme="dark"] nav{background:var(--surface);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+
+/* Durumlar: hover, basma, odak, devre dışı */
+button,a,.chip,.pcard,.stop,.guide-tile,.stamp,.near-row,.sx-main,.fav-tile{transition:background-color var(--dur-state) ease,border-color var(--dur-state) ease,color var(--dur-state) ease,transform var(--dur-press) var(--ease-out),box-shadow var(--dur-state) ease}
+button:not(:disabled):active,a.btn:active,.pcard:active,.stop:active,.guide-tile:active,.near-row:active,.quick2 button:active,.stamp:active,.tr-dir:active{transform:scale(.97)}
+button:disabled,[aria-disabled="true"]{opacity:.55;cursor:not-allowed;transform:none!important}
+:focus-visible{outline:3px solid var(--porsuk-dark);outline-offset:2px}
+html[data-theme="dark"] :focus-visible{outline-color:var(--porsuk)}
+@media (hover:hover) and (pointer:fine){
+  .btn.teal:hover{background:var(--porsuk-dark)}
+  html[data-theme="dark"] .btn.teal:hover{background:var(--porsuk-dark)}
+  .btn.ghost:hover,.iconbtn:hover,.chip:hover,.filters button:hover,.tabs button:hover{background:var(--surface2);border-color:var(--line2)}
+  .pcard:hover,.guide-tile:hover,.stop:hover,.near-row:hover,.sx-main:hover,.home-sections:hover{border-color:var(--line2);box-shadow:0 2px 4px rgba(20,36,45,.06),0 10px 24px rgba(20,36,45,.08)}
+  #s-city .quick2 button:hover{background:var(--surface2)}
+  .tr-dir:hover,.tr-official:hover{background:var(--porsuk-soft)}
+  nav button:hover{color:var(--text)}
+}
+
+/* Ekran geçişi: tek, kısa ve ölçülü */
+.screen.on{animation:v5in var(--dur-screen) var(--ease-out)}
+@keyframes v5in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.overlay.on .modal{animation:v5modal 220ms var(--ease-out)}
+@keyframes v5modal{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+
+/* Hava durumu yükleniyor: alan ayrılır, düzen kaymaz */
+#wxNow.v5-wx-loading{min-height:64px}
+.v5-skel{display:inline-block;border-radius:8px;background:rgba(255,255,255,.22);color:transparent!important;animation:v5pulse 1.4s ease-in-out infinite}
+@keyframes v5pulse{0%,100%{opacity:.55}50%{opacity:1}}
+
+/* Görsel alanları için zemin */
+.ph,.thumb,.hero,.ncard-img,.th{background-color:var(--card2)}
+
+@media (min-width:700px){
+  .screen{max-width:680px}
+  #s-city .quick2 button,#s-city .quick2 a{font-size:.86rem}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .screen.on,.overlay.on .modal{animation:v5fade 160ms ease}
+  @keyframes v5fade{from{opacity:0}to{opacity:1}}
+  button:not(:disabled):active,a.btn:active,.pcard:active,.stop:active,.guide-tile:active,.near-row:active,.quick2 button:active,.stamp:active,.tr-dir:active{transform:none}
+  .v5-skel{animation:none}
+}
+html[data-motion] .screen.on,html[data-motion] .overlay.on .modal{animation:none!important}
+html[data-motion] button:active,html[data-motion] .pcard:active,html[data-motion] .stop:active{transform:none!important}
+html[data-contrast] .card,html[data-contrast] .pcard,html[data-contrast] .quick2,html[data-contrast] .tr-info,html[data-contrast] .stamp{border-width:2px;border-color:var(--text)}
+
+/* Tanıtım kartı, betikler yüklenmeden görünür */
+html.v5-ob-early #ob{display:flex}
+html.v5-ob-early #ob .modal{animation:none}
+#ob .modal{backdrop-filter:none;-webkit-backdrop-filter:none}
+#ob.overlay{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
