@@ -196,7 +196,7 @@ function fmtRange(e){ if(!e.end) return fmtDay(e.d)+(e.t?" · "+e.t:""); const a
 function dateBox(e){ const a=dObj(e.d); const day=e.end ? a.getDate()+"–"+dObj(e.end).getDate() : String(a.getDate()); return '<div class="datebox"><b style="font-size:'+(day.length>2?"1.05rem":"1.6rem")+'">'+day+'</b><span>'+MONS[a.getMonth()]+'</span></div>'; }
 function venueMap(place){ return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(place.replace(/,.*$/,"")+" Eskişehir"); }
 function evCard(e){
-  return '<article class="evc">'+dateBox(e)+'<div class="evc-b">'
+  return '<article class="evc" data-venue="'+esc(e.place)+'">'+dateBox(e)+'<div class="evc-b">'
    +'<div class="evc-top"><span class="cat2 ec-'+e.cat+'">'+ECAT[e.cat]+'</span>'+(e.price?'<span class="evc-price">'+esc(e.price)+'</span>':"")+'</div>'
    +'<h3>'+esc(e.title)+'</h3>'
    +(e.who?'<p class="evc-who">'+esc(e.who)+'</p>':"")
@@ -294,7 +294,7 @@ function placeCard(p,from){
    +'<div class="bd"><h3>'+esc(p.name)+'</h3><div class="sub">'+esc(CATL[p.cat])+' · '+esc(p.area)+(p.addr?" · "+esc(p.addr):"")+'</div>'
    +'<p class="desc">'+esc(p.desc)+'</p>'
    +(p.partner?'<div class="adv">'+ic("gift")+'<span><small style="display:block;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)">Cebimdeki Avantaj</small>'+esc(p.deal)+'</span></div>':"")
-   +'<div class="acts">'+(p.partner?'<button class="btn teal" data-qr="'+p.id+'">'+ic("qr")+' Avantaj QR</button>':"")+'<a class="btn ghost" target="_blank" rel="noopener" href="'+mapsUrl(p)+'">'+ic("map")+' Yol tarifi</a></div>'
+   +'<div class="acts">'+(p.partner?'<button class="btn teal" data-qr="'+p.id+'">'+ic("qr")+' Avantaj QR</button>':"")+'</div>'
    +'</div></article>';
 }
 function bindQr(root){ root.querySelectorAll("[data-qr]").forEach(b=>b.onclick=()=>showQr(b.dataset.qr)); }

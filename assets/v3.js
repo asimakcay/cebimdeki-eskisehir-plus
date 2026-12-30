@@ -21,7 +21,7 @@ const T={
   sKesfet:"Kültürel Keşif",sKesfetD:"OtobEs26 hattında 15 durak",sRota:"Rotalar",sRotaD:"Öğrenci, kültür ve aile rotaları",sPasaport:"Pasaport",sPasaportD:"Durak damgaları ve rozetler",sRehber:"Şehir Rehberi",sRehberD:"Müzeler, kurumlar ve yararlı bağlantılar",sOyun:"Yol Oyunu",sOyunD:"Bilmece ve Eskişehir ağzı",
   sYemek:"Nerede Ne Yenir?",sYemekD:"Çibörek, balaban, tatlı ve kafeler",sYakin:"Yakınımda",sYakinD:"Konumuna en yakın mekânlar",sAvantaj:"Cebimdeki Avantajlar",sAvantajD:"Anlaşmalı mekânlar ve QR avantajları",
   sEtkinlik:"Etkinlik Takvimi",sEtkinlikD:"Konser, tiyatro, stand-up ve daha fazlası",sKonser:"Konserler",sKonserD:"Şehre gelen şarkıcılar ve gruplar",sTiyatro:"Tiyatrolar",sTiyatroD:"Şehir tiyatroları ve turne oyunları",sStandup:"Stand-up",sStandupD:"Komedi gösterileri",sCocuk:"Çocuk Etkinlikleri",sCocukD:"Çocuk oyunları ve konserleri",
-  sUlasim:"Ulaşım",sUlasimD:"ESTRAM tramvay hatları ve seferleri",sEczaneD:"Bugünün nöbetçi eczaneleri",sAcil:"Acil Numaralar",sAcilD:"112, 155, 110 ve diğerleri",
+  sUlasim:"Ulaşım",sUlasimD:"Tramvay haritası, hatlar ve duraklar",sEstram:"ESTRAM",sEstramD:"Resmî sefer saatleri ve otobüs bilgileri",sEczaneD:"Bugünün nöbetçi eczaneleri",sAcil:"Acil Numaralar",sAcilD:"112, 155, 110 ve diğerleri",
   sOgrenciD:"Öğrenci rotası: ekonomik lezzet ve çalışma kafeleri",sAileD:"Aile ve ziyaretçi rotaları",sAyar:"Ayarlar",sAyarD:"Dil, yazı boyutu ve erişilebilirlik"},
  en:{sections:"All Sections",sectionsSub:"Everything you need in one list",search:"What are you looking for? Stop, place, event…",searchAll:"Search sections, stops, places, events…",favs:"My favourites",favHint:"Tap the star to add sections here.",noFav:"No favourites yet. Tap the star next to a section below.",all:"All",results:"Search results",noResult:"No results. Try another word.",
   stop:"Stop",place:"Place",event:"Event",news:"News",section:"Section",clear:"Clear search",back:"Back",star:"Add to favourites",unstar:"Remove from favourites",
@@ -36,7 +36,7 @@ const T={
   sKesfet:"Cultural Tour",sKesfetD:"15 stops on the OtobEs26 line",sRota:"Routes",sRotaD:"Student, culture and family routes",sPasaport:"Passport",sPasaportD:"Stop stamps and badges",sRehber:"City Guide",sRehberD:"Museums, institutions and useful links",sOyun:"Road Game",sOyunD:"Riddles and Eskişehir dialect",
   sYemek:"Where to Eat",sYemekD:"Çibörek, balaban, desserts and cafés",sYakin:"Nearby",sYakinD:"Places closest to you",sAvantaj:"Cebimdeki Advantages",sAvantajD:"Partner venues and QR benefits",
   sEtkinlik:"Event Calendar",sEtkinlikD:"Concerts, theatre, stand-up and more",sKonser:"Concerts",sKonserD:"Singers and bands coming to town",sTiyatro:"Theatre",sTiyatroD:"City theatres and touring plays",sStandup:"Stand-up",sStandupD:"Comedy shows",sCocuk:"Kids' Events",sCocukD:"Children's plays and concerts",
-  sUlasim:"Transport",sUlasimD:"ESTRAM tram lines and schedules",sEczaneD:"Pharmacies on duty today",sAcil:"Emergency Numbers",sAcilD:"112, 155, 110 and more",
+  sUlasim:"Transport",sUlasimD:"Tram map, lines and stops",sEstram:"ESTRAM",sEstramD:"Official timetables and bus information",sEczaneD:"Pharmacies on duty today",sAcil:"Emergency Numbers",sAcilD:"112, 155, 110 and more",
   sOgrenciD:"Student route: budget food and study cafés",sAileD:"Family and visitor routes",sAyar:"Settings",sAyarD:"Language, text size and accessibility"},
  de:{sections:"Alle Bereiche",sectionsSub:"Alles, was du suchst, in einer Liste",search:"Was suchst du? Halt, Ort, Veranstaltung…",searchAll:"Bereiche, Halte, Orte, Veranstaltungen suchen…",favs:"Meine Favoriten",favHint:"Tippe auf den Stern, um Bereiche hier hinzuzufügen.",noFav:"Noch keine Favoriten. Tippe unten auf den Stern neben einem Bereich.",all:"Alle",results:"Suchergebnisse",noResult:"Keine Ergebnisse. Versuche ein anderes Wort.",
   stop:"Halt",place:"Ort",event:"Veranstaltung",news:"Nachricht",section:"Bereich",clear:"Suche löschen",back:"Zurück",star:"Zu Favoriten hinzufügen",unstar:"Aus Favoriten entfernen",
@@ -51,7 +51,7 @@ const T={
   sKesfet:"Kulturtour",sKesfetD:"15 Halte der Linie OtobEs26",sRota:"Routen",sRotaD:"Studenten-, Kultur- und Familienrouten",sPasaport:"Pass",sPasaportD:"Stempel und Abzeichen",sRehber:"Stadtführer",sRehberD:"Museen, Institutionen und nützliche Links",sOyun:"Straßenspiel",sOyunD:"Rätsel und Eskişehir-Dialekt",
   sYemek:"Wo essen?",sYemekD:"Çibörek, Balaban, Desserts und Cafés",sYakin:"In der Nähe",sYakinD:"Orte in deiner Nähe",sAvantaj:"Cebimdeki Vorteile",sAvantajD:"Partnerorte und QR-Vorteile",
   sEtkinlik:"Veranstaltungskalender",sEtkinlikShort:"Kalender",sEtkinlikD:"Konzerte, Theater, Stand-up und mehr",sKonser:"Konzerte",sKonserD:"Sänger und Bands in der Stadt",sTiyatro:"Theater",sTiyatroD:"Stadttheater und Gastspiele",sStandup:"Stand-up",sStandupD:"Comedy-Shows",sCocuk:"Kinderveranstaltungen",sCocukD:"Kinderstücke und -konzerte",
-  sUlasim:"Verkehr",sUlasimD:"ESTRAM-Straßenbahnlinien und Fahrpläne",sEczaneD:"Heutige Notdienst-Apotheken",sAcil:"Notrufnummern",sAcilD:"112, 155, 110 und mehr",
+  sUlasim:"Verkehr",sUlasimD:"Straßenbahnkarte, Linien und Haltestellen",sEstram:"ESTRAM",sEstramD:"Offizielle Fahrpläne und Businformationen",sEczaneD:"Heutige Notdienst-Apotheken",sAcil:"Notrufnummern",sAcilD:"112, 155, 110 und mehr",
   sOgrenciD:"Studentenroute: günstiges Essen und Lerncafés",sAileD:"Familien- und Besucherrouten",sAyar:"Einstellungen",sAyarD:"Sprache, Schriftgröße und Barrierefreiheit"}
 };
 const favName=s=>{ const k=s.n+'Short'; const v=(T[lang()]||T.tr)[k]; return v||t(s.n); };
@@ -78,7 +78,7 @@ const SECTIONS=[
  {id:"bugun",g:["gSehir"],icon:"home",n:"sBugun",d:"sBugunD",go:"city"},
  {id:"haber",g:["gSehir","gEtkinlik"],icon:"newspaper",n:"sHaber",d:"sHaberD",go:"news",seg:"news"},
  {id:"bolumler",g:["gSehir"],icon:"grid",n:"sBolum",d:"sBolumD",go:"sections"},
- {id:"kesfet",g:["gGezi"],icon:"compass",n:"sKesfet",d:"sKesfetD",go:"explore"},
+ {id:"kesfet",g:["gGezi","gUlasim"],icon:"compass",n:"sKesfet",d:"sKesfetD",go:"explore"},
  {id:"rotalar",g:["gGezi","gAile","gOgrenci"],icon:"route",n:"sRota",d:"sRotaD",go:"routes"},
  {id:"pasaport",g:["gGezi"],icon:"stamp",n:"sPasaport",d:"sPasaportD",go:"passport"},
  {id:"rehber",g:["gGezi","gSehir"],icon:"info",n:"sRehber",d:"sRehberD",go:"guide"},
@@ -91,7 +91,8 @@ const SECTIONS=[
  {id:"tiyatro",g:["gEtkinlik"],icon:"mask",n:"sTiyatro",d:"sTiyatroD",go:"news",seg:"events",ec:"tiyatro"},
  {id:"standup",g:["gEtkinlik"],icon:"mic",n:"sStandup",d:"sStandupD",go:"news",seg:"events",ec:"standup"},
  {id:"cocuk",g:["gEtkinlik","gAile"],icon:"users",n:"sCocuk",d:"sCocukD",go:"news",seg:"events",ec:"cocuk"},
- {id:"ulasim",g:["gUlasim"],icon:"tram",n:"sUlasim",d:"sUlasimD",url:"https://www.estram.com.tr/"},
+ {id:"ulasim",g:["gUlasim"],icon:"tram",n:"sUlasim",d:"sUlasimD",go:"transit"},
+ {id:"estram",g:["gUlasim"],icon:"info",n:"sEstram",d:"sEstramD",url:"https://www.estram.com.tr/"},
  {id:"eczane",g:["gSaglik"],icon:"pill",n:"pharmacy",d:"sEczaneD",go:"pharmacy"},
  {id:"acil",g:["gSaglik"],icon:"phone",n:"sAcil",d:"sAcilD",go:"guide",anchor:"emergency"},
  {id:"ogrenci",g:["gOgrenci"],icon:"grad",n:"gOgrenci",d:"sOgrenciD",go:"routes",mode:"ogrenci"},
@@ -153,7 +154,7 @@ function renderSections(){
   }
   $("sxBody").innerHTML=html;
   bindSectionClicks($("sxBody"));
-  $("sxBody").querySelectorAll("[data-sg]").forEach(b=>b.onclick=()=>{ secGroup=b.dataset.sg; renderSections(); });
+  $("sxBody").querySelectorAll("[data-sg]").forEach(b=>b.onclick=()=>{ if(b.dataset.sg==="gUlasim"){ show("transit"); return; } secGroup=b.dataset.sg; renderSections(); });
 }
 function bindSectionClicks(root){
   root.querySelectorAll("[data-sec]").forEach(b=>b.onclick=()=>{ const s=SECTIONS.find(x=>x.id===b.dataset.sec); if(s) openSection(s); });

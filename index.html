@@ -451,6 +451,7 @@
   .plus-foot{font-size:.72rem;color:var(--dim);text-align:center;margin:18px 0 6px}
 </style>
 <link rel="stylesheet" href="./assets/fonts/fonts.css">
+<link rel="stylesheet" href="./assets/leaflet/leaflet.css">
 <link rel="stylesheet" href="./assets/v2.css">
 
 </head>
@@ -1008,7 +1009,7 @@ function renderExplore(){
   if(!items.length){ list.innerHTML=`<div class="empty"><span>${filter==="fav"?"★":"🎉"}</span><p>${filter==="fav"?t("emptyFav"):t("emptyAll")}</p></div>`; return; }
   items.forEach(s=>{
     const i=DATA.stops.indexOf(s), d=distTo(s), done=stopDone(s), open=isOpen(s), n=taskState(s.id,"place")+taskState(s.id,"selfie");
-    const el=document.createElement("div"); el.className="card stop"+(nearId===s.id?" near":""); el.tabIndex=0; el.setAttribute("role","button");
+    const el=document.createElement("div"); el.dataset.sid=s.id; el.className="card stop"+(nearId===s.id?" near":""); el.tabIndex=0; el.setAttribute("role","button");
     const ph=S.photos[s.id+".place"];
     el.innerHTML=`${ph?`<img class="list-photo" src="${ph}" alt="">`:`<div class="num${done?" done":""}">${done?"✓":i+1}</div>`}
       <div class="info"><div class="name">${L(s).name}</div><div class="small muted">${L(s).tag}${d!=null?" · "+fmtDist(d)+" · "+fmt(t("walk"),walkMin(d)):""}</div></div>
@@ -1638,5 +1639,6 @@ else {
 <script src="./assets/qrcode.js"></script>
 <script src="./assets/v2.js"></script>
 <script src="./assets/v3.js"></script>
+<script src="./assets/v4.js"></script>
 </body>
 </html>

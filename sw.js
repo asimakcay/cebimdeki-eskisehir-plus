@@ -1,4 +1,4 @@
-const CACHE = "cebimdeki-eskplus-v3";
+const CACHE = "cebimdeki-eskplus-v4";
 const ASSETS = [
   "./",
   "./index.html",
@@ -10,6 +10,10 @@ const ASSETS = [
   "./assets/v2.css",
   "./assets/v2.js",
   "./assets/v3.js",
+  "./assets/v4.js",
+  "./assets/transit.json",
+  "./assets/leaflet/leaflet.js",
+  "./assets/leaflet/leaflet.css",
   "./assets/qrcode.js",
   "./assets/fonts/fonts.css",
   "./assets/fonts/fraunces-latin-1.woff2",
