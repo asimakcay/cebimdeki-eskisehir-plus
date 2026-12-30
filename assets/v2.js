@@ -519,6 +519,11 @@ renderExplore=function(){ _renderExplore(); decorateStops(); };
 const _renderStop=renderStop;
 renderStop=function(s){ _renderStop(s); renderStopNearby(s); };
 
+window.CEPLUS={NEWS:NEWS,UPCOMING:UPCOMING,PLACES:PLACES,ECAT:ECAT,CATNAME:CATNAME,STOP_IMG:STOP_IMG,ic:ic,esc:esc,
+  upcomingEvents:upcomingEvents,todayIso:todayIso,addDays:addDays,fmtRange:fmtRange,evCard:evCard,evNewsHtml:evNewsHtml,newsHtml:newsHtml,eventNewsItems:eventNewsItems,evEnd:evEnd,
+  venueMap:venueMap,bindGo:bindGo,renderToday:renderToday,
+  getNewsSeg:function(){return newsSeg;}, setNewsSeg:function(v){newsSeg=v;},
+  setMode:function(v){mode=v;}, setFood:function(v){foodCat=v;}};
 // ilk açılış
 document.title="Cebimdeki Eskişehir+";
 if(S.onboarded){

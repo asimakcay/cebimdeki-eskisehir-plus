@@ -9,6 +9,7 @@ const ASSETS = [
   "./assets/eskisehir-yili-2026.png",
   "./assets/v2.css",
   "./assets/v2.js",
+  "./assets/v3.js",
   "./assets/qrcode.js",
   "./assets/fonts/fonts.css",
   "./assets/fonts/fraunces-latin-1.woff2",
